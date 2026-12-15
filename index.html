@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luyện tập cá nhân hóa – Vật lí 10 HKI</title>
+<meta name="claude:search" content="Trang luyện tập Vật lí 10 học kì I cho học sinh: luyện 12 dạng bài Động học và Động lực học (chuyển động biến đổi đều, rơi tự do, ném ngang, tổng hợp lực, định luật Newton), sinh đề mới theo cấu trúc 2 mã đề cuối kì I, sổ lỗi sai và báo cáo tiến độ cho giáo viên.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f4f6ff;--card:#fff;--ink:#101836;--mut:#5a6382;--line:#e3e7f6;
+--pri:#2b3fe0;--pri-d:#1a27a8;--pri2:#e6e9ff;--cor:#ff5a3c;--cor-d:#e0401f;--cor2:#fff0ec;--lime:#c6f24e;--teal:#0fb5a6;--teal2:#e2f8f5;
+--ok:#12a150;--okb:#e9fbf0;--bad:#e5383b;--badb:#fff0f0;--warn:#b45309;--warnb:#fff7e6;--hard:#7b3fe4;--hard2:#f2ecff;--r:18px;
+--sh:0 1px 2px rgba(16,24,54,.06),0 8px 28px rgba(43,63,224,.08)}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{font-family:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55;overflow-x:clip}
+/* ---------- dải đầu trang ---------- */
+.top{position:relative;overflow:hidden;background:var(--pri);color:#fff;padding:22px 20px 0}
+.top .waves{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.top-in,.tabs{position:relative;max-width:1080px;margin:0 auto}
+.top-in{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.brand{display:flex;gap:14px;align-items:center}
+.logo{width:52px;height:52px;border-radius:16px;background:var(--lime);display:grid;place-items:center;flex:none;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.brand h1{margin:0;font-size:clamp(1.3rem,1.05rem+1.2vw,2rem);line-height:1.1;font-weight:800;letter-spacing:-.01em}
+.brand p{margin:4px 0 0;color:#d9ddff;font-size:.92rem}
+.who{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:rgba(255,255,255,.12);padding:6px 6px 6px 14px;border-radius:99px}
+.who-name{font-weight:700}.who-cls{background:var(--lime);color:var(--ink);padding:2px 10px;border-radius:99px;font-size:.82rem;font-weight:700}
+.tabs{margin-top:18px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:0;background:transparent;color:#e3e6ff;padding:12px 16px;border-radius:14px 14px 0 0;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap;min-height:44px}
+.tab:hover{background:rgba(255,255,255,.12);color:#fff}.tab.on{background:var(--bg);color:var(--pri)}
+.badge{background:var(--cor);color:#fff;border-radius:99px;padding:1px 8px;font-size:.75rem;margin-left:2px}
+main{max-width:1080px;margin:0 auto;padding:20px 16px 80px}
+/* ---------- thẻ ---------- */
+.card{background:var(--card);border-radius:var(--r);padding:22px 24px;margin-bottom:18px;box-shadow:var(--sh);border:1px solid var(--line)}
+.card.narrow{max-width:640px;margin:28px auto}
+.card h2{margin:0 0 10px;font-size:1.3rem;font-weight:800;letter-spacing:-.01em}.card h3{margin:18px 0 8px;font-size:1.05rem;font-weight:700}
+.card.ch1{border-top:5px solid var(--cor)}.card.ch2{border-top:5px solid var(--teal)}
+.card.ch1 h2{color:var(--cor-d)}.card.ch2 h2{color:#0a8d81}
+.muted{color:var(--mut)}.small{font-size:.86rem}
+/* ---------- nút ---------- */
+.btn{border:1.5px solid transparent;border-radius:12px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer;background:#edf0fb;color:var(--ink);min-height:44px;transition:transform .12s,background .15s,box-shadow .15s}
+.btn:hover:not(:disabled){transform:translateY(-1px)}.btn:disabled{opacity:.45;cursor:not-allowed}.btn.sm{padding:6px 14px;font-size:.88rem;min-height:38px}
+.btn.primary{background:var(--pri);color:#fff;box-shadow:0 4px 14px rgba(43,63,224,.28)}.btn.primary:hover{background:var(--pri-d)}
+.btn.ghost{background:#fff;border-color:var(--line)}.btn.ghost:hover{border-color:#c3c9f2}
+.top .btn.ghost{background:#fff;color:var(--pri);border:0}
+.btn.warn,.btn.cta{background:var(--cor);color:#fff;box-shadow:0 4px 14px rgba(255,90,60,.3)}.btn.warn:hover,.btn.cta:hover{background:var(--cor-d)}
+.btn.danger{background:var(--bad);color:#fff}.btn.hardbtn{background:var(--hard);color:#fff;box-shadow:0 4px 14px rgba(123,63,228,.3)}
+.btn:focus-visible,.opt:focus-visible,.pill:focus-visible,.inp:focus-visible,.tab:focus-visible{outline:3px solid #9aa6ff;outline-offset:2px}
+.inp{width:100%;font:inherit;font-size:16px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;margin-top:6px}
+.inp:focus{border-color:var(--pri)}
+.inp.num{width:160px}.inp.sm{width:170px;margin:0}.inp.ok{border-color:var(--ok);background:var(--okb)}.inp.bad{border-color:var(--bad);background:var(--badb)}
+textarea.inp{font-size:13px;font-family:ui-monospace,Menlo,monospace}
+.grid2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;margin:14px 0}label{font-weight:600;font-size:.92rem}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}.rname{display:flex;flex-direction:column;gap:2px;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:12px 14px;font:inherit;cursor:pointer;min-height:56px;transition:border-color .12s,background .12s}.rname b{font-size:1rem}.rname span{font-size:.8rem;color:var(--mut)}.rname.has{border-color:#b9c2f6;background:#f6f7ff}.rname.has span{color:var(--pri);font-weight:600}.rname:hover{border-color:var(--pri);background:var(--pri2)}.rname:focus-visible{outline:3px solid #9aa6ff;outline-offset:2px}
+.ulist{display:grid;gap:8px}.uitem{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:12px 16px;font:inherit;cursor:pointer;min-height:44px}
+.uitem:hover{border-color:var(--pri);background:var(--pri2)}.uitem span{color:var(--mut);font-size:.88rem}
+/* ---------- số liệu ---------- */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:4px 0 14px}
+.stat{border-radius:16px;padding:14px 16px;background:var(--pri2)}
+.stat:nth-child(4n+2){background:var(--cor2)}.stat:nth-child(4n+3){background:var(--teal2)}.stat:nth-child(4n+4){background:var(--hard2)}
+.sv{font-size:2rem;line-height:1.1;font-weight:800;color:var(--pri);font-variant-numeric:tabular-nums}
+.stat:nth-child(4n+2) .sv{color:var(--cor-d)}.stat:nth-child(4n+3) .sv{color:#0a8d81}.stat:nth-child(4n+4) .sv{color:var(--hard)}
+.sl{color:var(--mut);font-size:.86rem;margin-top:2px}
+.bar{height:10px;background:rgba(43,63,224,.14);border-radius:99px;overflow:hidden;margin-top:8px;flex:1}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pri),var(--teal));border-radius:99px;transition:width .4s}
+.next{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--ink);color:#fff;border-radius:16px;padding:14px 18px}
+.next b{color:var(--lime)}.next .btn.primary{background:var(--lime);color:var(--ink);box-shadow:none}
+/* ---------- danh sách dạng ---------- */
+.dlist{display:grid;gap:8px}.drow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:#fff;transition:border-color .15s,box-shadow .15s}
+.drow:hover{border-color:#c9cff5;box-shadow:0 4px 14px rgba(43,63,224,.08)}
+.dname b{display:inline-block;min-width:38px;text-align:center;background:var(--pri2);color:var(--pri);border-radius:8px;padding:1px 6px;margin-right:6px;font-size:.85rem}
+.ch1 .dname b{background:var(--cor2);color:var(--cor-d)}.ch2 .dname b{background:var(--teal2);color:#0a8d81}
+.dname small{display:block;color:var(--mut);font-size:.8rem;margin-top:2px}
+.lv{font-size:.8rem;font-weight:700;padding:4px 12px;border-radius:99px;white-space:nowrap}
+.lv0{background:#eef0f7;color:#6b7393}.lv1{background:#ffe4e1;color:#c62828}.lv2{background:#fff1d6;color:#b45309}.lv3{background:#e0ecff;color:#1d4ed8}.lv4{background:#d9f7e6;color:#0d7a3c}
+.plan{padding-left:0;list-style:none;counter-reset:p;display:grid;gap:8px}.plan li{counter-increment:p;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 12px;border:1px solid var(--line);border-radius:12px}
+.plan li::before{content:counter(p);width:28px;height:28px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.85rem;flex:none}
+.why{font-size:.76rem;font-weight:700;color:var(--cor-d);background:var(--cor2);padding:3px 10px;border-radius:99px}
+/* ---------- phiên luyện & câu hỏi ---------- */
+.sesh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.prog{display:flex;gap:10px;align-items:center;margin:10px 0;color:var(--mut);font-size:.9rem;font-weight:600}
+.streak{display:flex;gap:8px;align-items:center;margin:10px 0;color:var(--mut);font-size:.9rem;font-weight:600}
+.streak i{width:26px;height:26px;border-radius:50%;background:#e8ebf7;display:inline-block;border:2px solid #d5daf0}.streak i.on{background:var(--ok);border-color:var(--ok);box-shadow:0 0 0 4px #c9f2da}
+.q{border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;margin:14px 0;background:#fff}
+.q.qok{border-left:6px solid var(--ok)}.q.qbad{border-left:6px solid var(--bad)}
+.pts{float:right;margin:0 0 6px 10px;font-size:.8rem;font-weight:700;color:var(--pri);background:var(--pri2);padding:3px 10px;border-radius:99px}
+.qbad .pts{color:var(--bad);background:var(--badb)}.qok .pts{color:var(--ok);background:var(--okb)}
+.stem{margin-bottom:12px}.qn{font-weight:800;color:var(--pri);margin-right:6px}.m{white-space:nowrap;font-style:italic;font-weight:600}
+.figw{margin:8px 0 14px;overflow-x:auto;background:#fbfcff;border:1px solid var(--line);border-radius:12px;padding:8px;display:inline-block;max-width:100%}
+.fig{width:100%;max-width:440px;height:auto;display:block}.fig.sm{max-width:330px}.fig.scope{max-width:260px}
+.fig .gl{stroke:#a9b2cc;stroke-dasharray:2 3;stroke-width:.8}.fig .tk{font-size:12px;fill:#101836}.fig .tl{font-size:13px;fill:#101836;font-style:italic}
+.fig .tk,.fig .tl{paint-order:stroke;stroke:#fbfcff;stroke-width:3px}.scope .tk{stroke:none}
+.emt{border-collapse:collapse;font-size:.88rem;margin:4px 0;background:#fff}.emt th,.emt td{border:1px solid #d6dcf0;padding:5px 10px}.emt th{background:var(--pri);color:#fff}
+.emt tr:nth-child(even) td{background:#f6f7ff}
+.opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.opt{text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:11px 14px;font:inherit;cursor:pointer;display:flex;gap:8px;align-items:baseline;min-height:44px;transition:border-color .12s,background .12s}
+.opt b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--pri2);color:var(--pri);flex:none;font-size:.85rem}
+.opt:hover:not(:disabled){border-color:var(--pri);background:#f7f8ff}.opt.sel{border-color:var(--pri);background:var(--pri2)}.opt.sel b{background:var(--pri);color:#fff}
+.opt.ok{border-color:var(--ok);background:var(--okb)}.opt.ok b{background:var(--ok);color:#fff}.opt.bad{border-color:var(--bad);background:var(--badb)}.opt.bad b{background:var(--bad);color:#fff}.opt:disabled{cursor:default;color:inherit}
+.tfl{display:grid;gap:8px}.tfr{display:flex;justify-content:space-between;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px}
+.tfr.ok{background:var(--okb);border-color:#9be3b8}.tfr.bad{background:var(--badb);border-color:#f7a8a8}
+.tfb{display:flex;gap:6px;flex:none}.pill{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:7px 16px;font:inherit;font-weight:700;cursor:pointer;min-height:40px}
+.pill.sel{background:var(--pri);color:#fff;border-color:var(--pri)}.pill.right{box-shadow:0 0 0 3px #9be3b8}.pill:disabled{cursor:default}
+.why2{font-size:.86rem;color:var(--mut);margin-top:4px}
+.tfscore{margin-top:12px;padding:10px 14px;border-radius:12px;background:var(--warnb);color:var(--warn);font-weight:600}.tfscore.full{background:var(--okb);color:var(--ok)}
+.numrow,.step{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.steps{display:grid;gap:12px}.step{padding:10px 12px;background:#f8f9ff;border-radius:12px}.sl2{flex:1 1 260px;font-weight:600}
+.unit{color:var(--mut);font-weight:700}.corr{font-size:.9rem;color:var(--ok);font-weight:600}
+.explain{margin-top:14px;background:#f2f4ff;border-left:5px solid var(--pri);padding:12px 14px;border-radius:10px;font-size:.95rem}
+.explain b:first-child{color:var(--pri)}
+.given{margin-top:8px;color:var(--bad);font-size:.92rem}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+/* ---------- đề ---------- */
+.cards2{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:14px 0}
+.opt-card{border-radius:16px;padding:18px;background:var(--pri2);display:flex;flex-direction:column;gap:4px}
+.opt-card h3{margin:0 0 4px;font-size:1.15rem;color:var(--pri)}.opt-card p{margin:4px 0}.opt-card .btn{align-self:flex-start;margin-top:6px}
+.opt-card.hl{background:var(--cor2)}.opt-card.hl h3{color:var(--cor-d)}.opt-card.hl .btn.primary{background:var(--cor);box-shadow:0 4px 14px rgba(255,90,60,.3)}
+.opt-card.hard{background:var(--hard2)}.opt-card.hard h3{color:var(--hard)}
+.opt-card .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.part{color:#fff;background:var(--pri);border-radius:12px;padding:10px 14px;margin-top:24px!important;font-size:.98rem!important}
+.exbar{position:sticky;top:8px;z-index:5;display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--ink);color:#fff;border-radius:16px;padding:10px 16px;margin-bottom:14px;font-variant-numeric:tabular-nums;box-shadow:0 10px 30px rgba(16,24,54,.25)}
+.exbar b{color:var(--lime)}.exbar.low{background:#b3261e}.exbar.low b{color:#fff}.exbar.low .tmw{animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:.55}}.tmw{white-space:nowrap}.exbar .bar{background:#2a3459;min-width:120px}.exbar .btn.primary{background:var(--lime);color:var(--ink);box-shadow:none}
+.tbl{border-collapse:separate;border-spacing:0;width:100%;font-size:.9rem}.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left}
+.tbl th{background:var(--pri2);color:var(--pri);font-weight:700;white-space:nowrap}.tbl td{vertical-align:top}.tbl th:first-child{border-radius:10px 0 0 10px}.tbl th:last-child{border-radius:0 10px 10px 0}.tblw{overflow-x:auto}
+.warnbox{background:var(--warnb);border:1.5px solid #f7d58a;border-radius:16px;padding:14px 16px;margin-top:12px}.warnbox ul{padding-left:18px}.warnbox li{margin:8px 0}
+.okbox{background:var(--okb);border:1.5px solid #9be3b8;border-radius:16px;padding:14px 16px;font-weight:600}
+.misg{margin-bottom:14px}.misrow{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:6px 12px 6px 26px;font-size:.88rem;color:var(--mut)}
+.big{font-size:2.6rem;font-weight:800;color:var(--pri);margin:6px 0 14px;line-height:1.1}
+.chart{width:100%;max-width:640px}.chart .cg{stroke:#e3e7f6}.chart .ct{font-size:11px;fill:#5a6382}.chart .ct.b{font-weight:700;fill:#101836}
+.cb{fill:#2b3fe0}.cb2{fill:#ff5a3c}.cb3{fill:#7b3fe4}
+.key{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:middle;margin:0 4px 0 12px}.key.cb{background:#2b3fe0}.key.cb2{background:#ff5a3c}.key.cb3{background:#7b3fe4}
+/* ---------- hộp thoại, thông báo ---------- */
+.modal{position:fixed;inset:0;background:rgba(16,24,54,.55);display:flex;align-items:flex-start;justify-content:center;padding:30px 12px;z-index:20;overflow:auto;backdrop-filter:blur(2px)}.modal.hidden{display:none}
+.modal-box{background:#fff;border-radius:20px;max-width:920px;width:100%;padding:22px 24px;box-shadow:0 20px 60px rgba(16,24,54,.35)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.fgrid>div{background:#f7f8ff;border-radius:14px;padding:12px 14px}.fgrid h3{margin:0 0 6px;color:var(--pri)}.fgrid p{margin:4px 0;font-size:.93rem}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:14px;opacity:0;transition:.25s;z-index:30;max-width:90vw;font-weight:600;box-shadow:0 10px 30px rgba(16,24,54,.3)}.toast.show{opacity:1;transform:translate(-50%,0)}
+.fab{position:fixed;right:16px;bottom:16px;z-index:10;background:var(--cor)!important;box-shadow:0 8px 22px rgba(255,90,60,.4)!important;color:#fff}
+details{margin-top:12px}summary{cursor:pointer;color:var(--pri);font-weight:700;min-height:32px}
+@media (max-width:640px){.opts{grid-template-columns:minmax(0,1fr)}.grid2{grid-template-columns:minmax(0,1fr)}.drow{grid-template-columns:minmax(0,1fr) auto}.drow .btn{grid-column:1/-1}
+ .tfr{flex-direction:column;align-items:flex-start}.card{padding:16px}.top{padding:16px 14px 0}.logo{width:42px;height:42px;border-radius:12px}.brand p{display:none}.sv{font-size:1.6rem}.brand h1{font-size:1.2rem}.tab{padding:10px 12px}.fab{padding:8px 14px;min-height:40px;font-size:.88rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{.top,.tabs,.actions,.exbar,.fab{display:none}body{background:#fff}.card{box-shadow:none}}
+.vec{display:inline-block;position:relative;font-style:italic}.vec::before{content:"→";position:absolute;left:0;right:0;top:-.72em;font-size:.7em;text-align:center;font-style:normal}
+.fig{width:100%;max-width:560px}
+</style>
+</head>
+<body>
+<header class="top"><svg class="waves" viewBox="0 0 1200 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<g fill="none" stroke="#fff" stroke-opacity=".10" stroke-width="2"><circle cx="980" cy="40" r="40"/><circle cx="980" cy="40" r="80"/><circle cx="980" cy="40" r="120"/><circle cx="980" cy="40" r="160"/><circle cx="980" cy="40" r="200"/><circle cx="1120" cy="40" r="40"/><circle cx="1120" cy="40" r="80"/><circle cx="1120" cy="40" r="120"/><circle cx="1120" cy="40" r="160"/><circle cx="1120" cy="40" r="200"/></g>
+<path d="M0 120 Q 50 90 100 120 T 200 120 T 300 120 T 400 120 T 500 120 T 600 120 T 700 120 T 800 120 T 900 120 T 1000 120 T 1100 120 T 1200 120" fill="none" stroke="#c6f24e" stroke-opacity=".35" stroke-width="2.5"/>
+<path d="M0 135 Q 75 110 150 135 T 300 135 T 450 135 T 600 135 T 750 135 T 900 135 T 1050 135 T 1200 135" fill="none" stroke="#ff5a3c" stroke-opacity=".35" stroke-width="2.5"/></svg>
+<div class="top-in"><div class="brand"><div class="logo" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30"><path d="M2 15 Q 6 4 10 15 T 18 15 T 26 15" fill="none" stroke="#101836" stroke-width="3" stroke-linecap="round"/><circle cx="27" cy="15" r="2.4" fill="#2b3fe0"/></svg></div><div><h1>Luyện tập cá nhân hóa – Vật lí 10 HKI</h1><p>Biến đổi đều · Rơi tự do · Ném ngang · Lực và định luật Newton — mỗi em một lộ trình riêng</p></div></div><div class="who" id="who"></div></div>
+<nav class="tabs" id="tabs" aria-label="Chức năng"></nav></header>
+<main id="view"></main>
+<button class="btn primary fab" onclick="openFormulas()">Sổ tay công thức</button>
+<div class="modal hidden" id="modal" onclick="if(event.target===this)closeModal()"><div class="modal-box" id="modal-box" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+// ======================= TIỆN ÍCH =======================
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function makeR(seed){const r=mulberry32(seed);return{
+  f:r,int:(a,b)=>a+Math.floor(r()*(b-a+1)),pick:arr=>arr[Math.floor(r()*arr.length)],bool:()=>r()<0.5,
+  shuffle:arr=>{const c=arr.slice();for(let i=c.length-1;i>0;i--){const j=Math.floor(r()*(i+1));const t=c[i];c[i]=c[j];c[j]=t;}return c;}};}
+function newSeed(){return 1+Math.floor(Math.random()*999999998);}
+function fmt(x,d=3){if(!isFinite(x))return String(x);let v=Math.round(x*10**d)/10**d;if(Object.is(v,-0))v=0;return String(v).replace('.',',');}
+function sci(x,sig=3){if(x===0)return'0';let e=Math.floor(Math.log10(Math.abs(x)));let m=Number((x/10**e).toPrecision(sig));if(Math.abs(m)>=10){m/=10;e++;}return(m===1?'':fmt(m)+'·')+'10<sup>'+e+'</sup>';}
+function wS(k){return k===1?'π':k+'π';}
+const SQ='<sup>2</sup>';
+function parseNum(s){if(s==null)return NaN;s=String(s).trim().replace(/\s/g,'').replace(',','.');if(!/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(s))return NaN;return parseFloat(s);}
+function numOK(u,a,tol){if(isNaN(u))return false;return Math.abs(u-a)<=Math.max(Math.abs(a)*(tol??0.015),1e-9);}
+
+function MCQ(R,o){const seen=new Set([o.c]);const w=[];for(const x of o.w){if(!seen.has(x)){seen.add(x);w.push(x);}if(w.length===3)break;}
+  if(w.length<3){const m=/−?-?\d+(,\d+)?/.exec(o.c);if(m){const x=parseFloat(m[0].replace('−','-').replace(',','.'));for(const k of [1.5,3,0.25,4,1.2,0.8,5]){const y=o.c.replace(m[0],fmt(x*k,2).replace('-','−'));if(!seen.has(y)){seen.add(y);w.push(y);}if(w.length===3)break;}}}
+  const opts=R.shuffle([o.c,...w]);return{type:'mcq',stem:o.stem,fig:o.fig||'',options:opts,ans:opts.indexOf(o.c),explain:o.ex};}
+function POOL(R,pool){const it=R.pick(pool);return MCQ(R,{stem:it.q,c:it.c,w:it.w,ex:it.ex,fig:it.fig});}
+function NUM(o){return{type:'num',stem:o.stem,fig:o.fig||'',ans:o.ans,unit:o.unit||'',tol:o.tol??0.015,explain:o.ex};}
+function TF(R,o){let fl;do{fl=o.items.map(()=>R.bool());}while(fl.every(x=>x)||fl.every(x=>!x));
+  return{type:'tf',stem:o.stem,fig:o.fig||'',items:o.items.map((it,i)=>({text:fl[i]?it.t:it.f,ans:fl[i],why:it.why}))};}
+
+// ======================= HÌNH VẼ SVG =======================
+const DEFS='<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker></defs>';
+// ======================= VẬT LÍ 10 – HKI: CÁC DẠNG BÀI (sinh từ 2 mã đề Chẵn/Lẻ) =======================
+const SS='s<sup>2</sup>',MS2='m/s<sup>2</sup>';
+const vec=s=>`<span class="vec">${s}</span>`;
+function pick4(R,items){return R.shuffle(items).slice(0,4);}
+
+// ---------- K1. Gia tốc, chuyển động thẳng biến đổi đều (lí thuyết) ----------
+const POOL_K1=[
+ {q:'Một vật chuyển động thẳng biến đổi đều. Tại thời điểm t<sub>0</sub> vận tốc của vật là v<sub>0</sub>, tại thời điểm t vật có vận tốc v. Gia tốc của vật bằng',c:'(v − v<sub>0</sub>)/(t − t<sub>0</sub>).',w:['(v + v<sub>0</sub>)/(t + t<sub>0</sub>).','(v + v<sub>0</sub>)/(t − t<sub>0</sub>).','(v − v<sub>0</sub>)/(t + t<sub>0</sub>).'],ex:'Gia tốc là độ biến thiên vận tốc trong một đơn vị thời gian: a = Δv/Δt = (v − v₀)/(t − t₀).'},
+ {q:'Đơn vị của gia tốc trong hệ SI là',c:'m/s<sup>2</sup>.',w:['m/s.','km/h.','m<sup>2</sup>/s.'],ex:'a = Δv/Δt có đơn vị (m/s)/s = m/s².'},
+ {q:'Chọn phát biểu <b>sai</b>.',c:'Trong chuyển động thẳng chậm dần đều, gia tốc luôn có giá trị âm.',w:['Trong chuyển động thẳng nhanh dần đều, vectơ gia tốc cùng chiều với chuyển động.','Trong chuyển động thẳng chậm dần đều, vectơ gia tốc ngược chiều với chuyển động.','Trong chuyển động thẳng biến đổi đều, gia tốc không đổi theo thời gian.'],ex:'Dấu của a phụ thuộc chiều dương được chọn. Chậm dần đều chỉ cần a ngược dấu với v (a.v < 0); nếu vật chuyển động theo chiều âm thì a > 0.'},
+ {q:'Một chất điểm đang chuyển động thẳng chậm dần đều theo chiều dương của trục tọa độ thì có',c:'vận tốc dương, gia tốc âm.',w:['vận tốc âm, gia tốc âm.','vận tốc âm, gia tốc dương.','vận tốc dương, gia tốc dương.'],ex:'Chuyển động theo chiều dương ⇒ v > 0; chậm dần đều ⇒ a ngược dấu v ⇒ a < 0.'},
+ {q:'Một chất điểm đang chuyển động thẳng nhanh dần đều theo chiều âm của trục tọa độ thì có',c:'vận tốc âm, gia tốc âm.',w:['vận tốc dương, gia tốc âm.','vận tốc âm, gia tốc dương.','vận tốc dương, gia tốc dương.'],ex:'Theo chiều âm ⇒ v < 0; nhanh dần đều ⇒ a cùng dấu v ⇒ a < 0.'},
+ {q:'Trong chuyển động thẳng nhanh dần đều thì',c:'vectơ gia tốc cùng chiều với vectơ vận tốc.',w:['vectơ gia tốc ngược chiều với vectơ vận tốc.','gia tốc luôn có giá trị dương.','gia tốc tăng dần theo thời gian.'],ex:'Nhanh dần đều: a.v > 0 tức vectơ gia tốc cùng chiều vectơ vận tốc; độ lớn gia tốc không đổi.'},
+ {q:'Công thức tính vận tốc của chuyển động thẳng biến đổi đều là',c:'v = v<sub>0</sub> + at.',w:['v = v<sub>0</sub> + at<sup>2</sup>.','v = v<sub>0</sub> + ½at<sup>2</sup>.','v = at − v<sub>0</sub>.'],ex:'v = v₀ + at.'},
+ {q:'Công thức liên hệ giữa vận tốc, gia tốc và độ dịch chuyển của chuyển động thẳng biến đổi đều là',c:'v<sup>2</sup> − v<sub>0</sub><sup>2</sup> = 2ad.',w:['v + v<sub>0</sub> = √(2ad).','v<sup>2</sup> + v<sub>0</sub><sup>2</sup> = 2ad.','v − v<sub>0</sub> = 2ad.'],ex:'Công thức độc lập thời gian: v² − v₀² = 2ad.'},
+ {q:'Đồ thị vận tốc – thời gian của chuyển động thẳng biến đổi đều là',c:'một đoạn thẳng xiên góc.',w:['một đường parabol.','một đoạn thẳng song song với trục thời gian.','một đường hypebol.'],ex:'v = v₀ + at là hàm bậc nhất theo t ⇒ đồ thị là đường thẳng xiên.'},
+ {q:'Công thức tính độ dịch chuyển của chuyển động thẳng biến đổi đều là',c:'d = v<sub>0</sub>t + ½at<sup>2</sup>.',w:['d = v<sub>0</sub>t + at<sup>2</sup>.','d = v<sub>0</sub> + ½at<sup>2</sup>.','d = v<sub>0</sub>t + ½at.'],ex:'d = v₀t + ½at².'}];
+function gK1(R){return POOL(R,POOL_K1);}
+
+// ---------- K2. v = v0 + at; d = v0t + ½at² ----------
+function gK2(R,fm){const v=R.pick(['t','a','v','s','ga']);
+  if(v==='ga'){const a=R.pick([0.1,0.2,0.25,0.4,0.5]),vv=R.pick([5,8,10,12,15,20]),t=vv/a;
+    const st=`Một xe lửa bắt đầu rời ga, chuyển động thẳng nhanh dần đều với gia tốc ${fmt(a)} ${MS2}. Thời gian để xe lửa đạt được tốc độ ${vv} m/s`,ex=`v = v₀ + at với v₀ = 0 ⇒ t = v/a = ${vv}/${fmt(a)} = ${fmt(t)} s.`;
+    if(fm==='num')return NUM({stem:st+' là bao nhiêu giây?',ans:t,unit:'s',ex});
+    return MCQ(R,{stem:st+' là',c:`${fmt(t)} s.`,w:[`${fmt(vv*a)} s.`,`${fmt(t/2)} s.`,`${fmt(2*t)} s.`,`${fmt(t*10)} s.`],ex});}
+  const v0=R.pick([5,8,10,12,15,18,20,25]),a=R.pick([0.5,1,1.5,2,2.5,3]),t=R.pick([2,3,4,5,6,8,10]),v1=v0+a*t,s=v0*t+a*t*t/2;
+  if(v==='t'){const st=`Một ô tô đang đi với tốc độ ${v0} m/s thì tăng tốc với gia tốc không đổi là ${fmt(a)} ${MS2}. Thời gian ô tô đạt đến tốc độ ${fmt(v1)} m/s`,ex=`t = (v − v₀)/a = (${fmt(v1)} − ${v0})/${fmt(a)} = ${t} s.`;
+    if(fm==='num')return NUM({stem:st+' là bao nhiêu giây?',ans:t,unit:'s',ex});
+    return MCQ(R,{stem:st+' là',c:`${t} s.`,w:[`${fmt(v1/a)} s.`,`${fmt((v1+v0)/a)} s.`,`${fmt(t/2)} s.`,`${2*t} s.`],ex});}
+  if(v==='a'){const st=`Một ô tô đang chuyển động thẳng với tốc độ ${v0} m/s thì tăng tốc đều, sau ${t} s đạt tốc độ ${fmt(v1)} m/s. Gia tốc của ô tô`,ex=`a = (v − v₀)/t = (${fmt(v1)} − ${v0})/${t} = ${fmt(a)} m/s².`;
+    if(fm==='num')return NUM({stem:st+' là bao nhiêu m/s²?',ans:a,unit:'m/s²',ex});
+    return MCQ(R,{stem:st+' là',c:`${fmt(a)} ${MS2}.`,w:[`${fmt(v1/t,2)} ${MS2}.`,`${fmt((v1+v0)/t,2)} ${MS2}.`,`${fmt(2*a)} ${MS2}.`,`${fmt(a/2)} ${MS2}.`],ex});}
+  if(v==='v'){const st=`Một vật chuyển động thẳng nhanh dần đều với vận tốc ban đầu ${v0} m/s và gia tốc ${fmt(a)} ${MS2}. Tốc độ của vật sau ${t} s`,ex=`v = v₀ + at = ${v0} + ${fmt(a)}·${t} = ${fmt(v1)} m/s.`;
+    if(fm==='num')return NUM({stem:st+' là bao nhiêu m/s?',ans:v1,unit:'m/s',ex});
+    return MCQ(R,{stem:st+' là',c:`${fmt(v1)} m/s.`,w:[`${fmt(a*t)} m/s.`,`${fmt(v0+a*t*t)} m/s.`,`${fmt(v0+a*t/2)} m/s.`,`${fmt(v0*a*t)} m/s.`],ex});}
+  const st=`Một vật chuyển động thẳng nhanh dần đều theo một chiều với vận tốc ban đầu ${v0} m/s và gia tốc ${fmt(a)} ${MS2}. Quãng đường vật đi được trong ${t} s đầu tiên`,ex=`d = v₀t + ½at² = ${v0}·${t} + ½·${fmt(a)}·${t}² = ${fmt(s)} m.`;
+  if(fm==='num')return NUM({stem:st+' là bao nhiêu mét?',ans:s,unit:'m',ex});
+  return MCQ(R,{stem:st+' là',c:`${fmt(s)} m.`,w:[`${fmt(v0*t+a*t*t)} m.`,`${fmt(a*t*t/2)} m.`,`${fmt(v1*t)} m.`,`${fmt(v0*t+a*t/2)} m.`],ex});}
+
+// ---------- K3. Hãm phanh: v² − v0² = 2ad ----------
+function gK3(R,fm){const [v0,s]=(()=>{for(;;){const v0=R.pick([10,12,15,16,18,20,25,30]),s=R.pick([20,25,40,45,50,60,75,80,90,100,125,150]);const a=v0*v0/(2*s);if(Math.abs(a*100-Math.round(a*100))<1e-9&&a<=8)return[v0,s];}})(),a=v0*v0/(2*s);
+  const kmh=[10,15,20,25,30].includes(v0)&&R.bool();const vtxt=kmh?`${fmt(v0*3.6)} km/h`:`${v0} m/s`,conv=kmh?`Đổi ${fmt(v0*3.6)} km/h = ${v0} m/s. `:'';
+  const v=R.pick(fm==='num'?['mag','s','t']:['sign','mag','s','t']);
+  if(v==='s'){const st=`Một ô tô đang chạy với tốc độ ${vtxt} thì hãm phanh, chuyển động thẳng chậm dần đều với gia tốc có độ lớn ${fmt(a)} ${MS2}. Quãng đường ô tô đi được từ lúc hãm phanh đến khi dừng hẳn`,ex=`${conv}0 − v₀² = 2ad với a = −${fmt(a)} m/s² ⇒ d = v₀²/(2|a|) = ${v0*v0}/${fmt(2*a)} = ${s} m.`;
+    if(fm==='num')return NUM({stem:st+' là bao nhiêu mét?',ans:s,unit:'m',ex});
+    return MCQ(R,{stem:st+' là',c:`${s} m.`,w:[`${2*s} m.`,`${fmt(v0/(2*a),2)} m.`,`${fmt(s/2)} m.`,`${fmt(v0/a,2)} m.`],ex});}
+  if(v==='t'){const t=v0/a;const st=`Một ô tô đang chạy với tốc độ ${vtxt} thì hãm phanh, chuyển động thẳng chậm dần đều và đi thêm được ${s} m thì dừng hẳn. Thời gian từ lúc hãm phanh đến khi dừng`,ex=`${conv}|a| = v₀²/(2d) = ${v0*v0}/${2*s} = ${fmt(a)} m/s² ⇒ t = v₀/|a| = ${v0}/${fmt(a)} = ${fmt(t,2)} s.`;
+    if(fm==='num')return NUM({stem:st+' là bao nhiêu giây? (làm tròn đến hai chữ số thập phân nếu cần)',ans:Math.round(t*100)/100,unit:'s',ex});
+    return MCQ(R,{stem:st+' là',c:`${fmt(t,2)} s.`,w:[`${fmt(t/2,2)} s.`,`${fmt(2*t,2)} s.`,`${fmt(s/v0,2)} s.`,`${fmt(a*v0,2)} s.`],ex});}
+  const st=`Một ô tô đang chạy với tốc độ ${vtxt} trên đoạn đường thẳng thì người lái xe hãm phanh, ô tô chuyển động chậm dần đều. Cho tới khi dừng hẳn, ô tô đã chạy thêm được ${s} m.`,ex=`${conv}Chọn chiều dương là chiều chuyển động: 0 − v₀² = 2ad ⇒ a = −v₀²/(2d) = −${v0*v0}/${2*s} = −${fmt(a)} m/s²; độ lớn ${fmt(a)} m/s².`;
+  if(v==='mag'||fm==='num'){if(fm==='num')return NUM({stem:st+' Độ lớn gia tốc của ô tô là bao nhiêu m/s²?',ans:a,unit:'m/s²',ex});
+    return MCQ(R,{stem:st+' Độ lớn gia tốc của ô tô là',c:`${fmt(a)} ${MS2}.`,w:[`${fmt(2*a)} ${MS2}.`,`${fmt(a/2)} ${MS2}.`,`${fmt(v0/s,3)} ${MS2}.`,`${fmt(v0/(2*s),3)} ${MS2}.`],ex});}
+  return MCQ(R,{stem:st+' Chọn chiều dương là chiều chuyển động. Gia tốc của ô tô là',c:`−${fmt(a)} ${MS2}.`,w:[`${fmt(a)} ${MS2}.`,`−${fmt(2*a)} ${MS2}.`,`${fmt(2*a)} ${MS2}.`,`−${fmt(a/2)} ${MS2}.`],ex});}
+
+// ---------- K4. Sự rơi tự do (lí thuyết) ----------
+const POOL_K4=[
+ {q:'Chuyển động của vật nào dưới đây <b>không thể</b> coi là chuyển động rơi tự do?',c:'Một chiếc lá rụng đang rơi từ trên cây xuống đất.',w:['Một viên đá nhỏ được thả rơi từ trên cao xuống đất.','Các hạt mưa nhỏ lúc bắt đầu rơi khi trời lặng gió.','Một chiếc lông chim rơi trong ống thủy tinh đặt thẳng đứng đã hút hết không khí.'],ex:'Chiếc lá chịu lực cản không khí đáng kể so với trọng lực ⇒ không phải rơi tự do.'},
+ {q:'Chuyển động của vật nào dưới đây có thể coi như chuyển động rơi tự do?',c:'Một hòn sỏi được thả rơi từ độ cao 2 m xuống đất.',w:['Một vận động viên nhảy dù đang rơi khi dù đã mở.','Một chiếc lá đang rơi.','Một chiếc thang máy đang chuyển động đi xuống.'],ex:'Hòn sỏi nhỏ, nặng, rơi từ độ cao nhỏ: lực cản không khí không đáng kể ⇒ coi là rơi tự do.'},
+ {q:'Gia tốc rơi tự do phụ thuộc vào những yếu tố nào?',c:'Độ cao và vĩ độ địa lí.',w:['Vận tốc đầu và thời gian rơi.','Áp suất và nhiệt độ môi trường.','Khối lượng và kích thước vật rơi.'],ex:'g phụ thuộc vĩ độ và độ cao (và cấu trúc địa chất), không phụ thuộc khối lượng vật.'},
+ {q:'Các vật rơi trong không khí nhanh chậm khác nhau, nguyên nhân nào sau đây quyết định điều đó?',c:'Do lực cản của không khí lên các vật.',w:['Do các vật làm bằng chất liệu khác nhau.','Do các vật nặng nhẹ khác nhau.','Do các vật to nhỏ khác nhau.'],ex:'Trong chân không mọi vật rơi nhanh như nhau; trong không khí, lực cản không khí làm các vật rơi nhanh chậm khác nhau.'},
+ {q:'Sự rơi tự do là',c:'sự rơi chỉ dưới tác dụng của trọng lực.',w:['sự rơi của vật nặng trong không khí.','sự rơi có vận tốc không đổi.','sự rơi khi không có trọng lực.'],ex:'Định nghĩa: rơi tự do là sự rơi chỉ dưới tác dụng của trọng lực.'},
+ {q:'Chuyển động rơi tự do có phương và chiều là',c:'phương thẳng đứng, chiều từ trên xuống dưới.',w:['phương thẳng đứng, chiều từ dưới lên trên.','phương nằm ngang, chiều từ trái sang phải.','phương xiên, chiều từ trên xuống dưới.'],ex:'Rơi tự do theo phương thẳng đứng, chiều từ trên xuống.'},
+ {q:'Chuyển động rơi tự do là chuyển động',c:'thẳng nhanh dần đều.',w:['thẳng đều.','thẳng chậm dần đều.','tròn đều.'],ex:'Rơi tự do có gia tốc g không đổi, cùng chiều vận tốc ⇒ nhanh dần đều.'},
+ {q:'Trong chân không, một viên bi sắt và một chiếc lông chim được thả rơi cùng lúc từ cùng một độ cao. Kết luận nào đúng?',c:'Hai vật chạm đáy cùng một lúc.',w:['Viên bi chạm đáy trước.','Lông chim chạm đáy trước.','Lông chim không rơi.'],ex:'Trong chân không chỉ có trọng lực ⇒ mọi vật rơi tự do với cùng gia tốc g ⇒ chạm đáy cùng lúc.'},
+ {q:'Vận tốc của vật rơi tự do (thả không vận tốc đầu) tại thời điểm t được xác định bằng công thức',c:'v = gt.',w:['v = gt<sup>2</sup>.','v = ½gt<sup>2</sup>.','v = 2gt.'],ex:'v = v₀ + gt với v₀ = 0 ⇒ v = gt.'}];
+function gK4(R){return POOL(R,POOL_K4);}
+
+// ---------- K5. Rơi tự do – tính toán ----------
+function gK5(R,fm){
+  if(fm==='tf'){const t=R.pick([2,3,4,5,6,7,8,9]),h=5*t*t,V=10*t,n=R.pick([2,3,4,9]),rt=n===4?'2t':n===9?'3t':`√${n}·t`;
+    const items=pick4(R,[
+     {t:'Rơi tự do có phương thẳng đứng, chiều từ trên xuống dưới.',f:'Rơi tự do có phương thẳng đứng, chiều từ dưới lên trên.',why:'Rơi tự do: phương thẳng đứng, chiều từ trên xuống.'},
+     {t:`Khi h = ${h} m, tốc độ của vật khi chạm đất là ${V} m/s.`,f:`Khi h = ${h} m, tốc độ của vật khi chạm đất là ${R.pick([V+5,V-5,V*2,V/2])} m/s.`,why:`v = √(2gh) = √(2·10·${h}) = ${V} m/s.`},
+     {t:'Tốc độ rơi của vật tăng đều theo thời gian.',f:'Tốc độ rơi của vật không đổi theo thời gian.',why:'v = gt tăng đều theo thời gian (nhanh dần đều).'},
+     {t:`Nếu độ cao thả vật tăng lên thành ${n}h thì thời gian vật rơi chạm đất là ${rt}.`,f:`Nếu độ cao thả vật tăng lên thành ${n}h thì thời gian vật rơi chạm đất là ${n}t.`,why:`t = √(2h/g) ⇒ h tăng ${n} lần thì t tăng √${n} lần.`},
+     {t:'Sự rơi tự do là sự rơi chỉ dưới tác dụng của trọng lực.',f:'Sự rơi tự do là sự rơi dưới tác dụng của trọng lực và lực cản không khí.',why:'Định nghĩa rơi tự do.'},
+     {t:'Vận tốc tức thời của vật tại thời điểm t được xác định bằng công thức v = gt.',f:'Vận tốc tức thời của vật tại thời điểm t được xác định bằng công thức v = ½gt².',why:'v = gt (v₀ = 0).'},
+     {t:`Khi thời gian rơi là ${t} s thì độ cao thả vật là ${h} m.`,f:`Khi thời gian rơi là ${t} s thì độ cao thả vật là ${10*t*t} m.`,why:`h = ½gt² = 5·${t}² = ${h} m.`}]);
+    return TF(R,{stem:`Một vật rơi tự do tại một địa điểm có độ cao h, vật chạm đất sau thời gian t, biết g = 10 ${MS2}. Chọn chiều dương là chiều chuyển động của vật, gốc thời gian là lúc bắt đầu thả vật.`,items});}
+  const t=R.pick([2,3,4,5,6,7,8]),h=5*t*t,V=10*t,v=R.pick(['v','t','h','last']);
+  if(v==='v'){const st=`Thả rơi tự do một vật từ độ cao ${h} m, lấy g = 10 ${MS2}. Tốc độ của vật khi chạm đất`,ex=`v = √(2gh) = √(2·10·${h}) = ${V} m/s.`;
+    if(fm==='num')return NUM({stem:st+' là bao nhiêu m/s?',ans:V,unit:'m/s',ex});
+    return MCQ(R,{stem:st+' là',c:`${V} m/s.`,w:[`${2*V} m/s.`,`${V/2} m/s.`,`${fmt(Math.sqrt(10*h),2)} m/s.`,`${V+10} m/s.`],ex});}
+  if(v==='t'){const st=`Thả rơi tự do một vật từ độ cao ${h} m, lấy g = 10 ${MS2}. Thời gian rơi của vật`,ex=`t = √(2h/g) = √(2·${h}/10) = ${t} s.`;
+    if(fm==='num')return NUM({stem:st+' là bao nhiêu giây?',ans:t,unit:'s',ex});
+    return MCQ(R,{stem:st+' là',c:`${t} s.`,w:[`${fmt(Math.sqrt(h/10),2)} s.`,`${2*t} s.`,`${fmt(h/10)} s.`,`${t+1} s.`],ex});}
+  if(v==='h'){const st=`Một vật được thả rơi tự do, sau ${t} s thì chạm đất. Lấy g = 10 ${MS2}. Độ cao nơi thả vật`,ex=`h = ½gt² = ½·10·${t}² = ${h} m.`;
+    if(fm==='num')return NUM({stem:st+' là bao nhiêu mét?',ans:h,unit:'m',ex});
+    return MCQ(R,{stem:st+' là',c:`${h} m.`,w:[`${2*h} m.`,`${10*t} m.`,`${fmt(h/2)} m.`,`${5*t} m.`],ex});}
+  const last=h-5*(t-1)**2;const st=`Một vật được thả rơi tự do từ độ cao ${h} m, lấy g = 10 ${MS2}. Quãng đường vật rơi được trong giây cuối cùng`,ex=`t = √(2h/g) = ${t} s. Quãng đường trong ${t-1} s đầu: ½·10·${t-1}² = ${5*(t-1)**2} m ⇒ giây cuối: ${h} − ${5*(t-1)**2} = ${last} m.`;
+  if(fm==='num')return NUM({stem:st+' là bao nhiêu mét?',ans:last,unit:'m',ex});
+  return MCQ(R,{stem:st+' là',c:`${last} m.`,w:[`${5*(t-1)**2} m.`,`${V} m.`,`${fmt(h/t)} m.`,`${last+10} m.`],ex});}
+
+// ---------- K6. Rơi tự do + truyền âm ----------
+function wellH(T,g,c){const A=1/c,B=Math.sqrt(2/g),x=(-B+Math.sqrt(B*B+4*A*T))/(2*A);return x*x;}
+function gK6(R,fm){const g=R.pick([10,9.8]),c=R.pick([330,330,340]),T=R.pick([2,2.5,3,3.2,3.5,3.96,4,4.2,4.5,5,5.5,6]),h=wellH(T,g,c),t1=Math.sqrt(2*h/g),dig=R.pick([0,1]);
+  const hr=dig?Math.round(h*10)/10:Math.round(h);
+  const st=`Thả một hòn đá từ miệng một cái hang sâu (hoặc mép vách đá) xuống đáy. Sau ${fmt(T)} s kể từ lúc thả thì nghe thấy tiếng hòn đá chạm đáy. Biết g = ${fmt(g)} ${MS2}, tốc độ truyền âm trong không khí là ${c} m/s và không đổi. Độ sâu của hang`;
+  const ex=`Gọi h là độ sâu. Thời gian rơi t₁ = √(2h/g), thời gian âm truyền lên t₂ = h/${c}. t₁ + t₂ = ${fmt(T)} s. Đặt x = √h: x²/${c} + √(2/${fmt(g)})·x − ${fmt(T)} = 0 ⇒ x ≈ ${fmt(Math.sqrt(h),4)} ⇒ h ≈ ${fmt(h,3)} m (t₁ ≈ ${fmt(t1,3)} s; t₂ ≈ ${fmt(h/c,3)} s). Làm tròn: ${fmt(hr,1)} m.`;
+  if(fm==='num')return NUM({stem:st+` là bao nhiêu mét? (Làm tròn kết quả đến chữ số hàng ${dig?'phần mười':'đơn vị'})`,ans:hr,unit:'m',tol:dig?0.003:0.008,ex});
+  const nos=0.5*g*T*T;return MCQ(R,{stem:st+' gần nhất với giá trị nào sau đây?',c:`${fmt(Math.round(h))} m.`,w:[`${fmt(Math.round(nos))} m.`,`${fmt(Math.round(c*T))} m.`,`${fmt(Math.round(h*1.3))} m.`,`${fmt(Math.round(h*0.7))} m.`],ex:ex+` (Nếu bỏ qua thời gian truyền âm sẽ ra sai ${fmt(nos,1)} m.)`});}
+
+// ---------- K7. Chuyển động ném ngang ----------
+const POOL_K7=[
+ {q:'Trong chuyển động ném ngang, chuyển động của chất điểm là',c:'chuyển động thẳng đều theo phương ngang, rơi tự do theo phương thẳng đứng.',w:['chuyển động thẳng biến đổi đều.','chuyển động rơi tự do.','chuyển động thẳng đều.'],ex:'Phân tích: theo phương ngang không có lực ⇒ thẳng đều; theo phương thẳng đứng chỉ có trọng lực ⇒ rơi tự do.'},
+ {q:'Quỹ đạo chuyển động của vật ném ngang là',c:'một nhánh của đường parabol.',w:['một đường gấp khúc.','một đường thẳng.','một đường tròn.'],ex:'y = gx²/(2v₀²) ⇒ quỹ đạo là một nửa (nhánh) parabol.'},
+ {q:'Vật chuyển động ném ngang từ độ cao h với vận tốc ban đầu v<sub>0</sub>. Thời gian rơi đến khi chạm đất là',c:'t = √(2h/g).',w:['t = √(2hg).','t = √(h/(2g)).','t = √(h/g).'],ex:'Theo phương đứng: h = ½gt² ⇒ t = √(2h/g), không phụ thuộc v₀.'},
+ {q:'Tầm xa L của vật chuyển động ném ngang từ độ cao h với vận tốc ban đầu v<sub>0</sub> được xác định bằng biểu thức',c:'L = v<sub>0</sub>√(2h/g).',w:['L = v<sub>0</sub>√(h/g).','L = v<sub>0</sub>·h/(2g).','L = v<sub>0</sub>√(2hg).'],ex:'L = v₀t = v₀√(2h/g).'},
+ {q:'Hai vật ở cùng một độ cao, vật I được ném ngang, vật II được thả rơi tự do cùng lúc. Bỏ qua lực cản. Kết luận nào đúng?',c:'Hai vật chạm đất cùng lúc.',w:['Vật I chạm đất trước.','Vật II chạm đất trước.','Vật nào nặng hơn chạm đất trước.'],ex:'Thời gian rơi t = √(2h/g) chỉ phụ thuộc h ⇒ chạm đất cùng lúc.'},
+ {q:'Thời gian chuyển động của vật ném ngang phụ thuộc vào',c:'độ cao nơi ném.',w:['vận tốc ném ban đầu.','khối lượng của vật.','cả vận tốc ném và khối lượng của vật.'],ex:'t = √(2h/g).'}];
+const HT=[[5,1],[20,2],[45,3],[80,4],[125,5],[180,6],[11.25,1.5],[31.25,2.5]];
+const VHIT=[[15,2,25],[30,4,50],[40,3,50],[24,1,26],[45,6,75],[20,1.5,25],[7.5,1,12.5],[60,8,100]];
+function gK7(R,fm){if(fm==='mcq'&&!HARD&&R.f()<0.45)return POOL(R,POOL_K7);
+  const v=R.pick(['t','L','vhit','v0']);
+  if(v==='vhit'){const [v0,t,vh]=R.pick(VHIT),h=5*t*t;const st=`Từ độ cao ${fmt(h)} m, một vật được ném theo phương ngang với vận tốc ${fmt(v0)} m/s. Lấy g = 10 ${MS2}, bỏ qua lực cản. Tốc độ của vật khi chạm đất`,ex=`t = √(2h/g) = ${fmt(t)} s; v<sub>y</sub> = gt = ${fmt(10*t)} m/s; v = √(v₀² + v<sub>y</sub>²) = √(${fmt(v0*v0)} + ${fmt(100*t*t)}) = ${fmt(vh)} m/s.`;
+    if(fm==='num')return NUM({stem:st+' là bao nhiêu m/s?',ans:vh,unit:'m/s',ex});
+    return MCQ(R,{stem:st+' là',c:`${fmt(vh)} m/s.`,w:[`${fmt(v0+10*t)} m/s.`,`${fmt(10*t)} m/s.`,`${fmt(v0)} m/s.`,`${fmt(Math.abs(10*t-v0)+v0/2)} m/s.`],ex});}
+  const [h,t]=R.pick(HT),v0=R.pick([5,8,10,12,15,20,25,30]),L=v0*t;
+  if(v==='t'){const st=`Một vật được ném ngang từ độ cao ${fmt(h)} m với vận tốc ban đầu ${v0} m/s. Lấy g = 10 ${MS2}, bỏ qua lực cản. Thời gian từ lúc ném đến khi vật chạm đất`,ex=`t = √(2h/g) = √(2·${fmt(h)}/10) = ${fmt(t)} s (không phụ thuộc v₀).`;
+    if(fm==='num')return NUM({stem:st+' là bao nhiêu giây?',ans:t,unit:'s',ex});
+    return MCQ(R,{stem:st+' là',c:`${fmt(t)} s.`,w:[`${fmt(Math.sqrt(h/10),2)} s.`,`${fmt(h/v0,2)} s.`,`${fmt(2*t)} s.`,`${fmt(t+1)} s.`],ex});}
+  if(v==='L'){const st=`Một vật được ném ngang từ độ cao ${fmt(h)} m với vận tốc ban đầu ${v0} m/s. Lấy g = 10 ${MS2}, bỏ qua lực cản. Tầm xa của vật`,ex=`t = √(2h/g) = ${fmt(t)} s ⇒ L = v₀t = ${v0}·${fmt(t)} = ${fmt(L)} m.`;
+    if(fm==='num')return NUM({stem:st+' là bao nhiêu mét?',ans:L,unit:'m',ex});
+    return MCQ(R,{stem:st+' là',c:`${fmt(L)} m.`,w:[`${fmt(v0*Math.sqrt(h/10),2)} m.`,`${fmt(2*L)} m.`,`${fmt(L/2)} m.`,`${fmt(v0*h/10)} m.`],ex});}
+  const st=`Một vật được ném ngang từ độ cao ${fmt(h)} m, chạm đất cách chân điểm ném theo phương ngang ${fmt(L)} m. Lấy g = 10 ${MS2}, bỏ qua lực cản. Vận tốc ném ban đầu`,ex=`t = √(2h/g) = ${fmt(t)} s ⇒ v₀ = L/t = ${fmt(L)}/${fmt(t)} = ${v0} m/s.`;
+  if(fm==='num')return NUM({stem:st+' là bao nhiêu m/s?',ans:v0,unit:'m/s',ex});
+  return MCQ(R,{stem:st+' là',c:`${v0} m/s.`,w:[`${fmt(L*t)} m/s.`,`${fmt(2*v0)} m/s.`,`${fmt(v0/2)} m/s.`,`${fmt(L/h,2)} m/s.`],ex});}
+
+// ---------- L1. Tổng hợp lực ----------
+function forceFig(){return`<svg viewBox="0 0 560 150" class="fig" style="width:560px;max-width:100%;height:auto" role="img" aria-label="Bốn hình biểu diễn hai lực F1, F2 và hợp lực F">${DEFS}
+ <g stroke="#2b3fe0" stroke-width="2.2" fill="none" marker-end="url(#ar)"><line x1="20" y1="110" x2="110" y2="110"/><line x1="20" y1="110" x2="60" y2="40"/><line x1="110" y1="110" x2="62" y2="44"/>
+ <line x1="160" y1="110" x2="250" y2="110"/><line x1="160" y1="110" x2="160" y2="40"/><line x1="160" y1="110" x2="248" y2="42"/>
+ <line x1="300" y1="110" x2="390" y2="110"/><line x1="390" y1="110" x2="390" y2="42"/><line x1="300" y1="110" x2="388" y2="44"/>
+ <line x1="440" y1="40" x2="520" y2="40"/><line x1="440" y1="40" x2="540" y2="110"/><line x1="440" y1="40" x2="478" y2="108"/></g>
+ <g stroke="#2b3fe0" stroke-dasharray="4 3" stroke-width="1.3"><line x1="160" y1="40" x2="250" y2="40"/><line x1="250" y1="40" x2="250" y2="110"/><line x1="520" y1="40" x2="540" y2="110"/><line x1="480" y1="110" x2="540" y2="110"/></g>
+ <g font-size="13" font-style="italic" fill="#101836"><text x="58" y="126">F₂</text><text x="20" y="72">F₁</text><text x="92" y="72">F</text><text x="200" y="126">F₂</text><text x="140" y="76">F₁</text><text x="200" y="70">F</text><text x="340" y="126">F</text><text x="396" y="80">F₂</text><text x="330" y="78">F₁</text><text x="476" y="34">F₁</text><text x="520" y="84">F₂</text><text x="444" y="96">F</text></g>
+ <g font-size="13" fill="#5a6382" text-anchor="middle"><text x="65" y="145">Hình 1</text><text x="205" y="145">Hình 2</text><text x="345" y="145">Hình 3</text><text x="490" y="145">Hình 4</text></g></svg>`;}
+const POOL_L1=[
+ {q:'Hai lực đồng quy có độ lớn F<sub>1</sub>, F<sub>2</sub> hợp với nhau một góc α. Độ lớn hợp lực F của hai lực được xác định bởi công thức',c:'F<sup>2</sup> = F<sub>1</sub><sup>2</sup> + F<sub>2</sub><sup>2</sup> + 2F<sub>1</sub>F<sub>2</sub>cosα.',w:['F<sup>2</sup> = F<sub>1</sub><sup>2</sup> + F<sub>2</sub><sup>2</sup> − 2F<sub>1</sub>F<sub>2</sub>cosα.','F = F<sub>1</sub> + F<sub>2</sub> + 2F<sub>1</sub>F<sub>2</sub>cosα.','F<sup>2</sup> = F<sub>1</sub><sup>2</sup> + F<sub>2</sub><sup>2</sup> − 2F<sub>1</sub>F<sub>2</sub>.'],ex:'Quy tắc hình bình hành: F² = F₁² + F₂² + 2F₁F₂cosα.'},
+ {q:'Hai người cùng buộc hai sợi dây vào đầu một chiếc xe và kéo. Lực kéo tổng hợp lên xe lớn nhất khi hai lực kéo F<sub>1</sub> và F<sub>2</sub>',c:'cùng chiều với nhau.',w:['vuông góc với nhau.','ngược chiều với nhau.','tạo với nhau một góc 45°.'],ex:'α = 0 ⇒ cosα = 1 ⇒ F = F₁ + F₂ lớn nhất.'},
+ {q:'Hợp lực của hai lực đồng quy F<sub>1</sub>, F<sub>2</sub> có độ lớn nhỏ nhất khi hai lực',c:'ngược chiều nhau.',w:['cùng chiều nhau.','vuông góc với nhau.','hợp với nhau góc 60°.'],ex:'α = 180° ⇒ F = |F₁ − F₂| nhỏ nhất.'},
+ {q:'Độ lớn hợp lực F của hai lực đồng quy F<sub>1</sub>, F<sub>2</sub> luôn thỏa mãn',c:'|F<sub>1</sub> − F<sub>2</sub>| ≤ F ≤ F<sub>1</sub> + F<sub>2</sub>.',w:['F = F<sub>1</sub> + F<sub>2</sub>.','F ≥ F<sub>1</sub> + F<sub>2</sub>.','F ≤ |F<sub>1</sub> − F<sub>2</sub>|.'],ex:'Do −1 ≤ cosα ≤ 1 ⇒ |F₁ − F₂| ≤ F ≤ F₁ + F₂.'},
+ {q:'Hình nào sau đây biểu diễn đúng lực tổng hợp F của hai lực F<sub>1</sub> và F<sub>2</sub>?',fig:'@FIG',c:'Hình 2.',w:['Hình 1.','Hình 3.','Hình 4.'],ex:'Hợp lực là đường chéo của hình bình hành dựng trên F₁, F₂ xuất phát từ điểm đồng quy: Hình 2.'}];
+const PYT=[[6,8,10],[9,12,15],[30,40,50],[5,12,13],[12,16,20],[15,20,25],[3,4,5],[8,15,17]];
+function gL1(R,fm){if(fm==='mcq'&&!HARD&&R.f()<0.45){const it=R.pick(POOL_L1);return MCQ(R,{stem:it.q,c:it.c,w:it.w,ex:it.ex,fig:it.fig?forceFig():''});}
+  const v=R.pick(['120','90','60','same','opp','range']);
+  if(v==='range'&&fm==='mcq'){const a=R.pick([3,4,5,6,8,10,12]),b=a+R.pick([2,4,6]);const st=`Hai lực đồng quy có độ lớn ${a} N và ${b} N. Hợp lực của chúng <b>không thể</b> có độ lớn bằng`;
+    return MCQ(R,{stem:st,c:`${a+b+R.pick([1,2,3])} N.`,w:[`${b-a} N.`,`${a+b} N.`,`${b} N.`,`${a+1} N.`],ex:`|F₁ − F₂| ≤ F ≤ F₁ + F₂ ⇒ ${b-a} N ≤ F ≤ ${a+b} N; giá trị lớn hơn ${a+b} N là không thể.`});}
+  let st,ans,ex,w,unitR=0;
+  if(v==='120'||v==='range'){const F=R.pick([10,15,20,25,30,35,40,45,50,60]);st=`Hai lực đồng quy F<sub>1</sub> và F<sub>2</sub> có độ lớn F<sub>1</sub> = F<sub>2</sub> = ${F} N, góc tạo bởi hai lực là 120°. Hợp lực của hai lực có độ lớn`;ans=F;ex=`F = 2F₁cos(α/2) = 2·${F}·cos60° = ${F} N.`;w=[2*F,F*1.73,F/2,0].map(x=>fmt(x,1)+' N.');}
+  else if(v==='90'){const [a,b,c]=R.pick(PYT);st=`Hai lực đồng quy có độ lớn ${a} N và ${b} N, hợp với nhau một góc 90°. Hợp lực của hai lực có độ lớn`;ans=c;ex=`F = √(F₁² + F₂²) = √(${a*a} + ${b*b}) = ${c} N.`;w=[a+b,b-a,(a+b)/2,c+2].map(x=>fmt(x)+' N.');}
+  else if(v==='60'){const F=R.pick([10,20,30,40,50]);st=`Hai lực đồng quy F<sub>1</sub> = F<sub>2</sub> = ${F} N hợp với nhau một góc 60°. Hợp lực của hai lực có độ lớn (làm tròn đến hàng phần mười)`;ans=Math.round(F*Math.sqrt(3)*10)/10;unitR=1;ex=`F = 2F₁cos(α/2) = 2·${F}·cos30° = ${F}√3 ≈ ${fmt(ans,1)} N.`;w=[F,2*F,F*Math.SQRT2].map(x=>fmt(x,1)+' N.').concat([fmt(F*1.5,1)+' N.']);}
+  else if(v==='same'){const a=R.pick([3,5,6,8,10,12]),b=R.pick([4,7,9,15,20]);st=`Hai lực ${a} N và ${b} N có cùng giá, cùng chiều tác dụng vào một vật. Hợp lực của hai lực có độ lớn`;ans=a+b;ex=`Cùng chiều: F = F₁ + F₂ = ${a+b} N.`;w=[Math.abs(a-b),Math.round(Math.sqrt(a*a+b*b)*10)/10,a*b].map(x=>fmt(x)+' N.');}
+  else{const a=R.pick([3,5,6,8,10,12]),b=a+R.pick([3,5,7,10]);st=`Hai lực ${a} N và ${b} N có cùng giá, ngược chiều tác dụng vào một vật. Hợp lực của hai lực có độ lớn`;ans=b-a;ex=`Ngược chiều: F = |F₁ − F₂| = ${b-a} N, cùng chiều với lực lớn hơn.`;w=[a+b,Math.round(Math.sqrt(a*a+b*b)*10)/10,(a+b)/2].map(x=>fmt(x)+' N.');}
+  if(fm==='num')return NUM({stem:st+' là bao nhiêu Newton?',ans,unit:'N',ex});
+  return MCQ(R,{stem:st+' là',c:fmt(ans,1)+' N.',w,ex});}
+
+// ---------- L2. Định luật I Newton – quán tính ----------
+const POOL_L2=[
+ {q:'Khi ngồi trên ô tô, tàu lượn cao tốc hoặc máy bay, hành khách luôn được nhắc thắt dây an toàn vì khi vận tốc của phương tiện thay đổi đột ngột, hành khách có thể bị va đập. Điều này được giải thích dựa vào khái niệm nào?',c:'Quán tính của một vật.',w:['Kích thước của một vật.','Khối lượng riêng của một vật.','Hình dạng của một vật.'],ex:'Do quán tính, người có xu hướng giữ nguyên vận tốc cũ khi xe thay đổi vận tốc đột ngột.'},
+ {q:'Xe đang chuyển động, bất ngờ phanh gấp thì hành khách trên xe sẽ',c:'chúi người về phía trước.',w:['ngồi thẳng trên ghế.','nghiêng sang một bên.','ngả người ra phía sau.'],ex:'Xe dừng đột ngột, người do quán tính vẫn có xu hướng chuyển động về phía trước.'},
+ {q:'Xe đang đứng yên, đột ngột tăng tốc thì hành khách trên xe sẽ',c:'ngả người ra phía sau.',w:['chúi người về phía trước.','nghiêng sang bên trái.','nghiêng sang bên phải.'],ex:'Do quán tính, người có xu hướng giữ trạng thái đứng yên khi xe lao về phía trước.'},
+ {q:'Xe đang chạy thẳng, đột ngột rẽ sang trái thì hành khách trên xe sẽ',c:'nghiêng người sang phải.',w:['nghiêng người sang trái.','chúi người về phía trước.','ngả người ra phía sau.'],ex:'Do quán tính, người có xu hướng tiếp tục chuyển động thẳng ⇒ bị nghiêng sang phải so với xe.'},
+ {q:'Theo định luật I Newton, nếu một vật không chịu tác dụng của lực nào hoặc chịu tác dụng của các lực có hợp lực bằng 0 thì vật',c:'đang đứng yên sẽ tiếp tục đứng yên, đang chuyển động sẽ tiếp tục chuyển động thẳng đều.',w:['luôn đứng yên.','chuyển động chậm dần rồi dừng lại.','chuyển động thẳng nhanh dần đều.'],ex:'Nội dung định luật I Newton.'},
+ {q:'Đại lượng đặc trưng cho mức quán tính của một vật là',c:'khối lượng.',w:['vận tốc.','lực.','gia tốc.'],ex:'Khối lượng là số đo mức quán tính của vật.'},
+ {q:'Hiện tượng nào sau đây <b>không</b> thể hiện tính quán tính?',c:'Viên bi được thả từ trên cao rơi nhanh dần xuống đất.',w:['Giũ mạnh quần áo cho sạch bụi.','Gõ cán búa xuống nền để tra búa vào cán.','Người đang chạy vấp phải hòn đá thì ngã về phía trước.'],ex:'Viên bi rơi nhanh dần do tác dụng của trọng lực (định luật II), không phải biểu hiện của quán tính.'}];
+function gL2(R){return POOL(R,POOL_L2);}
+
+// ---------- L3. Định luật II Newton ----------
+const POOL_L3=[
+ {q:'Chọn hệ thức đúng của định luật II Newton.',c:`${vec('a')} = ${vec('F')}/m.`,w:[`${vec('a')} = −${vec('F')}/m.`,`a = −${vec('F')}/m.`,`${vec('a')} = m/${vec('F')}.`],ex:'Định luật II: vectơ a = vectơ F / m, gia tốc cùng hướng với lực.'},
+ {q:'Đơn vị đo lực Newton (N) được viết theo các đơn vị cơ bản trong hệ SI là',c:'kg.m/s<sup>2</sup>.',w:['kg/s<sup>2</sup>.','kg/m<sup>2</sup>.','kg.m<sup>2</sup>/s.'],ex:'F = ma ⇒ 1 N = 1 kg·m/s².'},
+ {q:'Một vật chịu tác dụng của hợp lực không đổi. Nếu khối lượng của vật tăng gấp đôi thì gia tốc của vật',c:'giảm một nửa.',w:['tăng gấp đôi.','không đổi.','giảm bốn lần.'],ex:'a = F/m ⇒ m tăng 2 lần thì a giảm 2 lần.'},
+ {q:'Vectơ gia tốc của một vật chịu tác dụng của hợp lực F luôn',c:'cùng hướng với hợp lực F.',w:['ngược hướng với hợp lực F.','vuông góc với hợp lực F.','cùng hướng với vận tốc.'],ex:'Vectơ a = vectơ F / m với m > 0 ⇒ vectơ gia tốc cùng hướng với vectơ lực.'}];
+function gL3(R,fm){
+  if(fm==='tf'){const m=R.pick([0.4,0.5,1,2,2.5,4]),F=R.pick([1,2,3,4,5,6]),a=F/m,m2=R.pick([m/2,m*0.5+0.1]).toFixed(2)*1;
+    const items=pick4(R,[
+     {t:`Khi lực đẩy F = ${F} N thì gia tốc của xe là ${fmt(a,3)} ${MS2}.`,f:`Khi lực đẩy F = ${F} N thì gia tốc của xe là ${fmt(R.pick([F*m,a*2,a/2].filter(x=>Math.abs(x-a)>1e-9)),3)} ${MS2}.`,why:`a = F/m = ${F}/${fmt(m)} = ${fmt(a,3)} m/s².`},
+     {t:`Nếu xe có khối lượng ${fmt(m2)} kg thì với cùng lực đẩy đó, gia tốc thu được sẽ lớn hơn.`,f:`Nếu xe có khối lượng ${fmt(m2)} kg thì với cùng lực đẩy đó, gia tốc thu được sẽ nhỏ hơn.`,why:`a = F/m: khối lượng nhỏ hơn (${fmt(m2)} kg < ${fmt(m)} kg) ⇒ gia tốc lớn hơn.`},
+     {t:'Để đạt cùng một tốc độ từ trạng thái đứng yên với cùng lực đẩy, xe có khối lượng càng lớn càng tốn nhiều thời gian tăng tốc hơn.',f:'Để đạt cùng một tốc độ từ trạng thái đứng yên với cùng lực đẩy, xe có khối lượng càng lớn càng tốn ít thời gian tăng tốc hơn.',why:'t = v/a = mv/F ⇒ m lớn thì t lớn.'},
+     {t:'Vectơ gia tốc của xe cùng hướng với lực F.',f:'Vectơ gia tốc của xe ngược hướng với lực F.',why:'Vectơ a = vectơ F / m ⇒ gia tốc cùng hướng với lực F.'},
+     {t:'Nếu độ lớn của lực F càng lớn thì độ lớn gia tốc xe thu được càng lớn.',f:'Nếu độ lớn của lực F càng lớn thì độ lớn gia tốc xe thu được càng nhỏ.',why:'a = F/m tỉ lệ thuận với F.'},
+     {t:`Sau ${R.pick([2,3,4])} giây đầu, tốc độ của xe tăng đều theo thời gian.`,f:`Sau khi được đẩy, xe chuyển động thẳng đều.`,why:'Lực không đổi ⇒ gia tốc không đổi ⇒ xe chuyển động nhanh dần đều.'}]);
+    return TF(R,{stem:`Một chiếc xe đồ chơi có khối lượng ${fmt(m)} kg đang nằm yên trên mặt sàn ngang thì bị đẩy bởi lực F không đổi theo phương ngang. Bỏ qua mọi lực cản.`,items});}
+  if(fm==='mcq'&&!HARD&&R.f()<0.45)return POOL(R,POOL_L3);
+  const m=R.pick([2,3,4,5,6,8,10,12]),a=R.pick([0.5,1,1.5,2,2.5,3,4]),F=m*a,v=R.pick(['F','a','m']);
+  if(v==='F'){const st=`Một vật có khối lượng ${m} kg chịu tác dụng của một lực kéo không đổi theo phương ngang, thu được gia tốc ${fmt(a)} ${MS2}. Bỏ qua lực cản. Độ lớn của lực kéo`,ex=`F = ma = ${m}·${fmt(a)} = ${fmt(F)} N.`;
+    if(fm==='num')return NUM({stem:st+' là bao nhiêu Newton?',ans:F,unit:'N',ex});
+    return MCQ(R,{stem:st+' là',c:`${fmt(F)} N.`,w:[`${fmt(m/a,2)} N.`,`${fmt(F/2)} N.`,`${fmt(2*F)} N.`,`${fmt(m+a)} N.`],ex});}
+  if(v==='a'){const st=`Một lực có độ lớn ${fmt(F)} N tác dụng vào một vật có khối lượng ${m} kg đặt trên mặt phẳng nhẵn nằm ngang. Gia tốc của vật`,ex=`a = F/m = ${fmt(F)}/${m} = ${fmt(a)} m/s².`;
+    if(fm==='num')return NUM({stem:st+' là bao nhiêu m/s²?',ans:a,unit:'m/s²',ex});
+    return MCQ(R,{stem:st+' là',c:`${fmt(a)} ${MS2}.`,w:[`${fmt(F*m)} ${MS2}.`,`${fmt(m/F,2)} ${MS2}.`,`${fmt(2*a)} ${MS2}.`,`${fmt(a/2)} ${MS2}.`],ex});}
+  const st=`Dưới tác dụng của hợp lực ${fmt(F)} N, một vật thu được gia tốc ${fmt(a)} ${MS2}. Khối lượng của vật`,ex=`m = F/a = ${fmt(F)}/${fmt(a)} = ${m} kg.`;
+  if(fm==='num')return NUM({stem:st+' là bao nhiêu kg?',ans:m,unit:'kg',ex});
+  return MCQ(R,{stem:st+' là',c:`${m} kg.`,w:[`${fmt(F*a)} kg.`,`${fmt(a/F,3)} kg.`,`${2*m} kg.`,`${fmt(m/2)} kg.`],ex});}
+
+// ---------- L4. Định luật II + động học ----------
+function gL4(R,fm){const v=R.pick(['brake','car','push','stop']);
+  if(v==='brake'){for(;;){const m=R.pick([2,2.5,4,5,6,7.5,8,10]),v1=R.pick([6,8,9,10,12]),v2=v1-R.pick([2,3,4,5,6]),dt=R.pick([1,2,2.5,4]);if(v2<1)continue;const a=(v2-v1)/dt,F=m*a;
+    const st=`Một lực không đổi tác dụng vào một vật có khối lượng ${fmt(m)} kg làm vật thay đổi tốc độ từ ${v1} m/s đến ${v2} m/s trong khoảng thời gian ${fmt(dt)} s nhưng vẫn giữ nguyên chiều chuyển động. Chọn chiều dương là chiều chuyển động. Lực tác dụng vào vật có giá trị`,ex=`a = (v − v₀)/Δt = (${v2} − ${v1})/${fmt(dt)} = ${fmt(a,3)} m/s²; F = ma = ${fmt(m)}·(${fmt(a,3)}) = ${fmt(F,3)} N (dấu “−”: lực ngược chiều chuyển động).`;
+    if(fm==='num')return NUM({stem:st+' là bao nhiêu Newton? (giữ dấu)',ans:Math.round(F*100)/100,unit:'N',ex});
+    return MCQ(R,{stem:st+' là',c:`${fmt(F,2)} N.`,w:[`${fmt(-F,2)} N.`,`${fmt(-m*v1/dt,2)} N.`,`${fmt(m*(v1+v2)/dt,2)} N.`,`${fmt(F/2,2)} N.`],ex});}}
+  if(v==='car'){const t=R.pick([1.9,2,2.5,3,4,5]),m=R.pick([1200,1500,1600,1800,2000]),vk=R.pick([72,90,100,108]),vm=vk/3.6,a=vm/t,F=m*a;
+    const st=`Một siêu xe tăng tốc từ trạng thái nghỉ lên ${vk} km/h trong ${fmt(t)} s. Xe có khối lượng ${m} kg. Coi chuyển động là nhanh dần đều. Hợp lực tạo ra gia tốc này có độ lớn`,ex=`v = ${vk}/3,6 = ${fmt(vm,3)} m/s; a = v/t = ${fmt(a,3)} m/s²; F = ma = ${m}·${fmt(a,3)} ≈ ${fmt(F,1)} N.`;
+    if(fm==='num')return NUM({stem:st+' là bao nhiêu Newton? (làm tròn đến hàng đơn vị)',ans:Math.round(F),unit:'N',tol:0.003,ex});
+    return MCQ(R,{stem:st+' là',c:`${fmt(F,1)} N.`,w:[`${fmt(m*vk/t,1)} N.`,`${fmt(F/10,1)} N.`,`${fmt(F/3,1)} N.`,`${fmt(F*2,1)} N.`],ex});}
+  if(v==='push'){const m=R.pick([2,4,5,10,20,50]),t=R.pick([2,4,5,10]),a=R.pick([0.5,1,2,0.4]),s=a*t*t/2,F=m*a;
+    const st=`Một vật có khối lượng ${m} kg đang đứng yên trên mặt sàn nhẵn nằm ngang thì chịu tác dụng của một lực kéo không đổi theo phương ngang. Sau ${t} s vật đi được ${fmt(s)} m. Độ lớn lực kéo`,ex=`d = ½at² ⇒ a = 2d/t² = 2·${fmt(s)}/${t*t} = ${fmt(a)} m/s²; F = ma = ${fmt(F)} N.`;
+    if(fm==='num')return NUM({stem:st+' là bao nhiêu Newton?',ans:F,unit:'N',ex});
+    return MCQ(R,{stem:st+' là',c:`${fmt(F)} N.`,w:[`${fmt(F/2)} N.`,`${fmt(m*s/t,2)} N.`,`${fmt(2*F)} N.`,`${fmt(m*s/(t*t),2)} N.`],ex});}
+  const m=R.pick([1000,1200,1500,2000]),v0=R.pick([10,15,20]),s=R.pick([20,25,40,50]),a=v0*v0/(2*s),F=m*a;
+  const st=`Một ô tô khối lượng ${m} kg đang chạy với tốc độ ${v0} m/s thì hãm phanh, chuyển động chậm dần đều và dừng lại sau khi đi thêm ${s} m. Độ lớn lực hãm (coi là hợp lực tác dụng lên xe)`,ex=`|a| = v₀²/(2d) = ${v0*v0}/${2*s} = ${fmt(a,3)} m/s²; F = m|a| = ${fmt(F,1)} N.`;
+  if(fm==='num')return NUM({stem:st+' là bao nhiêu Newton?',ans:Math.round(F*10)/10,unit:'N',ex});
+  return MCQ(R,{stem:st+' là',c:`${fmt(F,1)} N.`,w:[`${fmt(2*F,1)} N.`,`${fmt(F/2,1)} N.`,`${fmt(m*v0/s,1)} N.`,`${fmt(m*v0,1)} N.`],ex});}
+
+// ---------- L5. Cân bằng lực – định luật III Newton ----------
+const POOL_L5=[
+ {q:'Một vật chịu tác dụng đồng thời của hai lực F<sub>1</sub>, F<sub>2</sub> thì ở trạng thái cân bằng. Biểu thức đúng là',c:`${vec('F')}<sub>1</sub> + ${vec('F')}<sub>2</sub> = ${vec('0')}.`,w:[`${vec('F')}<sub>1</sub> + ${vec('F')}<sub>2</sub> = 1.`,'F<sub>1</sub> + F<sub>2</sub> = 0.',`F<sub>1</sub> = −${vec('F')}<sub>2</sub>.`],ex:'Hai lực cân bằng: tổng hai vectơ lực bằng vectơ không (cùng giá, cùng độ lớn, ngược chiều).'},
+ {q:'Hai lực cân bằng là hai lực',c:'cùng tác dụng lên một vật, cùng giá, cùng độ lớn và ngược chiều.',w:['tác dụng lên hai vật khác nhau, cùng độ lớn, ngược chiều.','cùng tác dụng lên một vật, cùng độ lớn, cùng chiều.','cùng tác dụng lên một vật, vuông góc với nhau.'],ex:'Định nghĩa hai lực cân bằng.'},
+ {q:'Một vật đang chuyển động thẳng đều. Hợp lực tác dụng lên vật',c:'bằng 0.',w:['cùng chiều chuyển động.','ngược chiều chuyển động.','vuông góc với phương chuyển động.'],ex:'Theo định luật I Newton: chuyển động thẳng đều ⇔ hợp lực bằng 0.'},
+ {q:'Theo định luật III Newton, lực và phản lực',c:'cùng độ lớn, ngược chiều và đặt vào hai vật khác nhau.',w:['cùng độ lớn, ngược chiều và đặt vào cùng một vật.','là hai lực cân bằng.','có độ lớn khác nhau.'],ex:'Lực và phản lực tác dụng lên hai vật khác nhau nên không cân bằng nhau.'},
+ {q:'Khi một chiếc búa đóng vào đinh, lực do đinh tác dụng lên búa',c:'có độ lớn bằng lực do búa tác dụng lên đinh.',w:['nhỏ hơn lực do búa tác dụng lên đinh.','lớn hơn lực do búa tác dụng lên đinh.','bằng 0 vì đinh đứng yên.'],ex:'Định luật III: lực và phản lực luôn cùng độ lớn.'}];
+function gL5(R){return POOL(R,POOL_L5);}
+
+// ======================= DANH MỤC DẠNG =======================
+const DANG=[
+ {id:'K1',ch:1,name:'Gia tốc, chuyển động thẳng biến đổi đều (lí thuyết)',lv:'Biết – Hiểu',w:0.75,g:{mcq:gK1}},
+ {id:'K2',ch:1,name:'Vận dụng v = v₀ + at, d = v₀t + ½at²',lv:'Vận dụng',w:0.75,g:{mcq:gK2,num:gK2}},
+ {id:'K3',ch:1,name:'Hãm phanh – công thức v² − v₀² = 2ad',lv:'Vận dụng',w:0.5,g:{mcq:gK3,num:gK3}},
+ {id:'K4',ch:1,name:'Sự rơi tự do (lí thuyết)',lv:'Biết – Hiểu',w:0.75,g:{mcq:gK4}},
+ {id:'K5',ch:1,name:'Rơi tự do – tính v, t, h',lv:'Hiểu – VD',w:1,g:{tf:gK5,mcq:gK5,num:gK5}},
+ {id:'K6',ch:1,name:'Rơi tự do kết hợp truyền âm (tiếng vọng)',lv:'VD cao',w:0.5,g:{num:gK6,mcq:gK6}},
+ {id:'K7',ch:1,name:'Chuyển động ném ngang',lv:'Biết – VD',w:0.75,g:{mcq:gK7,num:gK7}},
+ {id:'L1',ch:2,name:'Tổng hợp lực – hợp lực hai lực đồng quy',lv:'Biết – VD',w:1,g:{mcq:gL1,num:gL1}},
+ {id:'L2',ch:2,name:'Định luật I Newton – quán tính',lv:'Biết – Hiểu',w:0.5,g:{mcq:gL2}},
+ {id:'L3',ch:2,name:'Định luật II Newton (F = ma)',lv:'Biết – VD',w:1.25,g:{tf:gL3,mcq:gL3,num:gL3}},
+ {id:'L4',ch:2,name:'Định luật II kết hợp động học',lv:'Vận dụng',w:0.5,g:{mcq:gL4,num:gL4}},
+ {id:'L5',ch:2,name:'Cân bằng lực – định luật III Newton',lv:'Biết – Hiểu',w:0.25,g:{mcq:gL5}}];
+const DMAP=Object.fromEntries(DANG.map(d=>[d.id,d]));
+let HARD=false;
+const TLGEN={};
+function genQ(d,fm,seed,hard){HARD=!!hard;let q;try{q=DMAP[d].g[fm](makeR(seed),fm);}finally{HARD=false;}q.d=d;q.fm=fm;q.seed=seed;q.h=!!hard;return q;}
+function genSrc(src){return genQ(src.d,src.fm,src.seed,src.h);}
+// Cấu trúc 2 mã đề gốc (Chẵn/Lẻ): Phần I 12 câu – Phần II 2 câu Đ/S – Phần III 4 câu trả lời ngắn
+const BLUEPRINT={p1:[['K7'],['K1'],['L1'],['L1','L5'],['L3'],['K1'],['L4'],['K7'],['L2'],['K4'],['K4','K5'],['K3']],p2:[['K5'],['L3']],p3:[['K2'],['L1'],['L3'],['K6']],p4:[]};
+const BLUEPRINT_NC={p1:[['K2'],['K3'],['L1'],['L4'],['K5'],['K7'],['L3','L4'],['K2','K3'],['L1'],['K5','K7'],['L4'],['K6']],p2:[['K5'],['L3']],p3:[['K6'],['L1'],['L4'],['K7','K3']],p4:[]};
+
+
+// Mục Luyện Đúng/Sai: 2 câu như Phần II của mã Chẵn và mã Lẻ (K5 rơi tự do, L3 xe đồ chơi – định luật II)
+// + mỗi câu gốc có thêm 5 câu tương tự (cùng hiện tượng, tình huống khác): fm 'tf1'…'tf5'
+for(const d of DANG){d.fmts=Object.keys(d.g);}
+const TF_IDS=['K5','L3'];
+// Thang điểm câu Đúng/Sai theo cấu trúc đề của Bộ GD&ĐT: đúng 1/2/3/4 ý → 0,1 / 0,25 / 0,5 / 1 điểm
+const TFPT=[0,0.1,0.25,0.5,1];
+function nz(arr,x){return arr.filter(y=>Math.abs(y-x)>1e-9);}
+
+// ---------- 5 câu tương tự câu RƠI TỰ DO ----------
+const K5V=[null,
+ {name:'Hòn đá thả từ đỉnh tháp',N:'hòn đá',ts:[3,4,5,6],stem:(h)=>`Thả một hòn đá nhỏ từ đỉnh một ngọn tháp cao h so với mặt đất, hòn đá chạm đất sau thời gian t. Lấy g = 10 ${MS2}, bỏ qua sức cản của không khí. Chọn chiều dương hướng xuống, gốc thời gian là lúc thả hòn đá.`},
+ {name:'Viên bi thép thả từ ban công',N:'viên bi',ts:[2,3,4],stem:(h)=>`Một bạn học sinh thả một viên bi thép từ ban công của một tòa nhà ở độ cao h so với sân, viên bi chạm sân sau thời gian t. Lấy g = 10 ${MS2}, bỏ qua sức cản của không khí. Chọn chiều dương hướng xuống, gốc thời gian là lúc thả viên bi.`},
+ {name:'Quả táo rụng từ cành cây',N:'quả táo',ts:[1,2],stem:(h)=>`Một quả táo rụng từ cành cây ở độ cao h so với mặt đất và chạm đất sau thời gian t. Coi quả táo rơi tự do với g = 10 ${MS2}. Chọn chiều dương hướng xuống, gốc thời gian là lúc quả táo bắt đầu rơi.`},
+ {name:'Vật thả từ khinh khí cầu đứng yên',N:'vật',ts:[5,6,7,8],stem:(h)=>`Từ một khinh khí cầu đang đứng yên ở độ cao h so với mặt đất, người ta thả rơi một túi cát nhỏ (gọi là vật), vật chạm đất sau thời gian t. Lấy g = 10 ${MS2}, bỏ qua sức cản của không khí. Chọn chiều dương hướng xuống, gốc thời gian là lúc thả vật.`},
+ {name:'Hòn sỏi thả xuống giếng cạn',N:'hòn sỏi',ts:[1,2,3],stem:(h)=>`Thả một hòn sỏi từ miệng một cái giếng cạn (không có nước) xuống đáy giếng sâu h, hòn sỏi chạm đáy sau thời gian t. Lấy g = 10 ${MS2}, bỏ qua sức cản của không khí. Chọn chiều dương hướng xuống, gốc thời gian là lúc thả hòn sỏi.`}];
+function gK5v(k){return function(R){const V0=K5V[k],N=V0.N,HH=k===5?'độ sâu của giếng':'độ cao thả',H1=k===5?'độ sâu':'độ cao',t=R.pick(V0.ts),h=5*t*t,V=10*t,n=R.pick([2,3,4,9]),rt=n===4?'2t':n===9?'3t':`√${n}·t`,t1=R.pick([1,2].filter(x=>x<t).concat([0.5]));
+  const it=[
+   {t:`Khi rơi, ${N} chuyển động theo phương thẳng đứng, chiều từ trên xuống dưới.`,f:`Khi rơi, ${N} chuyển động theo phương thẳng đứng, chiều từ dưới lên trên.`,why:'Rơi tự do: phương thẳng đứng, chiều từ trên xuống.'},
+   {t:`Khi h = ${h} m, tốc độ của ${N} khi chạm ${k===5?'đáy':'đất'} là ${V} m/s.`,f:`Khi h = ${h} m, tốc độ của ${N} khi chạm ${k===5?'đáy':'đất'} là ${R.pick([V+5,V*2,V/2])} m/s.`,why:`v = √(2gh) = √(2·10·${h}) = ${V} m/s.`},
+   {t:`Tốc độ của ${N} tăng đều theo thời gian.`,f:`Tốc độ của ${N} không đổi trong suốt quá trình rơi.`,why:'Rơi tự do là chuyển động nhanh dần đều: v = gt tăng đều theo thời gian.'},
+   {t:`Nếu ${HH} tăng lên thành ${n}h thì thời gian rơi là ${rt}.`,f:`Nếu ${HH} tăng lên thành ${n}h thì thời gian rơi là ${n}t.`,why:`t = √(2h/g) ⇒ h tăng ${n} lần thì t tăng √${n} lần.`},
+   {t:`Chuyển động của ${N} được coi là rơi tự do vì ${N} chỉ chịu tác dụng của trọng lực.`,f:`Chuyển động của ${N} được coi là rơi tự do vì ${N} chịu tác dụng của trọng lực và lực cản không khí cân bằng nhau.`,why:'Rơi tự do là sự rơi chỉ dưới tác dụng của trọng lực.'},
+   {t:'Vận tốc tức thời tại thời điểm t được tính bằng công thức v = gt.',f:'Vận tốc tức thời tại thời điểm t được tính bằng công thức v = ½gt².',why:'v = v₀ + gt với v₀ = 0 ⇒ v = gt.'},
+   {t:`Khi t = ${t} s thì ${H1} h = ${h} m.`,f:`Khi t = ${t} s thì ${H1} h = ${10*t*t} m.`,why:`h = ½gt² = 5·${t}² = ${h} m.`},
+   {t:`Sau ${fmt(t1)} s kể từ lúc thả, tốc độ của ${N} là ${fmt(10*t1)} m/s.`,f:`Sau ${fmt(t1)} s kể từ lúc thả, tốc độ của ${N} là ${fmt(5*t1*t1===10*t1?20*t1:5*t1*t1)} m/s.`,why:`v = gt = 10·${fmt(t1)} = ${fmt(10*t1)} m/s.`},
+   {t:`Nếu thay ${N} bằng một vật cùng kích thước nhưng nặng gấp đôi thì thời gian rơi vẫn không đổi.`,f:`Nếu thay ${N} bằng một vật cùng kích thước nhưng nặng gấp đôi thì thời gian rơi giảm một nửa.`,why:'Gia tốc rơi tự do g không phụ thuộc khối lượng ⇒ t = √(2h/g) không đổi.'}];
+  if(t>=2){const last=h-5*(t-1)**2;it.push({t:`Khi t = ${t} s, quãng đường ${N} rơi được trong giây cuối cùng là ${last} m.`,f:`Khi t = ${t} s, quãng đường ${N} rơi được trong giây cuối cùng là ${5*(t-1)**2} m.`,why:`h − ½g(t−1)² = ${h} − ${5*(t-1)**2} = ${last} m.`});}
+  return TF(R,{stem:V0.stem(h),items:pick4(R,it)});};}
+
+// ---------- 5 câu tương tự câu XE ĐỒ CHƠI (định luật II Newton) ----------
+const L3V=[null,
+ {name:'Xe đẩy hàng trong siêu thị',N:'xe đẩy',act:'đẩy',ms:[10,12,15,20,25],Fs:[10,15,20,30],stem:(m)=>`Một xe đẩy hàng trong siêu thị có khối lượng (cả hàng) ${fmt(m)} kg đang đứng yên trên sàn nằm ngang thì được một người đẩy bằng lực F không đổi theo phương ngang. Bỏ qua mọi lực cản.`},
+ {name:'Thùng hàng được kéo trên sàn nhẵn',N:'thùng hàng',act:'kéo',ms:[5,8,10,20,40],Fs:[10,20,40],stem:(m)=>`Một thùng hàng có khối lượng ${fmt(m)} kg đang nằm yên trên sàn nhà nằm ngang nhẵn thì được kéo bằng một sợi dây với lực F không đổi theo phương ngang. Bỏ qua mọi lực cản.`},
+ {name:'Khối gỗ trên mặt băng',N:'khối gỗ',act:'kéo',ms:[2,4,5,8],Fs:[2,4,6,8,10],stem:(m)=>`Một khối gỗ có khối lượng ${fmt(m)} kg đang nằm yên trên mặt băng nằm ngang (ma sát không đáng kể) thì bị kéo bởi lực F không đổi theo phương ngang. Bỏ qua mọi lực cản.`},
+ {name:'Xe lăn trong phòng thí nghiệm',N:'xe lăn',act:'kéo',ms:[0.2,0.25,0.4,0.5],Fs:[0.5,1,2],stem:(m)=>`Trong phòng thí nghiệm, một xe lăn có khối lượng ${fmt(m)} kg đang đứng yên trên đường ray nằm ngang thì được kéo bởi lực F không đổi song song với đường ray (đo bằng lực kế). Bỏ qua mọi ma sát và lực cản.`},
+ {name:'Thuyền nhỏ được kéo vào bờ',N:'thuyền',act:'kéo',ms:[50,80,100,200],Fs:[50,100,200],stem:(m)=>`Một chiếc thuyền nhỏ có khối lượng ${fmt(m)} kg đang đứng yên trên mặt hồ thì được kéo bằng dây với lực F không đổi theo phương ngang. Bỏ qua lực cản của nước và không khí.`}];
+function gL3v(k){return function(R){const V0=L3V[k],N=V0.N,A=V0.act,m=R.pick(V0.ms),F=R.pick(V0.Fs),a=F/m,m2=m/2,tt=R.pick([2,3,4,5]),vv=a*tt;
+  const wa=R.pick(nz([F*m,a*2,a/2],a));
+  const it=[
+   {t:`Khi lực ${A} F = ${fmt(F)} N thì gia tốc của ${N} là ${fmt(a,3)} ${MS2}.`,f:`Khi lực ${A} F = ${fmt(F)} N thì gia tốc của ${N} là ${fmt(wa,3)} ${MS2}.`,why:`a = F/m = ${fmt(F)}/${fmt(m)} = ${fmt(a,3)} m/s².`},
+   {t:`Nếu ${N} có khối lượng ${fmt(m2)} kg thì với cùng lực ${A} đó, gia tốc thu được sẽ lớn hơn.`,f:`Nếu ${N} có khối lượng ${fmt(m2)} kg thì với cùng lực ${A} đó, gia tốc thu được sẽ nhỏ hơn.`,why:`a = F/m: khối lượng nhỏ hơn (${fmt(m2)} kg < ${fmt(m)} kg) ⇒ gia tốc lớn hơn.`},
+   {t:`Với cùng một lực ${A}, để đạt cùng một tốc độ từ trạng thái đứng yên, vật có khối lượng càng lớn càng tốn nhiều thời gian tăng tốc hơn.`,f:`Với cùng một lực ${A}, để đạt cùng một tốc độ từ trạng thái đứng yên, vật có khối lượng càng lớn càng tốn ít thời gian tăng tốc hơn.`,why:'t = v/a = mv/F ⇒ m lớn thì t lớn.'},
+   {t:`Vectơ gia tốc của ${N} cùng hướng với lực F.`,f:`Vectơ gia tốc của ${N} ngược hướng với lực F.`,why:'Vectơ a = vectơ F / m ⇒ cùng hướng với F.'},
+   {t:`Nếu độ lớn của lực F càng lớn thì độ lớn gia tốc của ${N} càng lớn.`,f:`Nếu độ lớn của lực F càng lớn thì độ lớn gia tốc của ${N} càng nhỏ.`,why:'a = F/m tỉ lệ thuận với F.'},
+   {t:`Dưới tác dụng của lực F, ${N} chuyển động thẳng nhanh dần đều.`,f:`Dưới tác dụng của lực F, ${N} chuyển động thẳng đều.`,why:'Lực không đổi ⇒ gia tốc không đổi, cùng chiều chuyển động ⇒ nhanh dần đều.'},
+   {t:`Khi F = ${fmt(F)} N, sau ${tt} s kể từ lúc bắt đầu ${A}, tốc độ của ${N} là ${fmt(vv,3)} m/s.`,f:`Khi F = ${fmt(F)} N, sau ${tt} s kể từ lúc bắt đầu ${A}, tốc độ của ${N} là ${fmt(a*tt*tt/2===vv?2*vv:a*tt*tt/2,3)} m/s.`,why:`v = at = ${fmt(a,3)}·${tt} = ${fmt(vv,3)} m/s.`},
+   {t:`Nếu lực ${A} tăng gấp đôi thì gia tốc của ${N} tăng gấp đôi.`,f:`Nếu lực ${A} tăng gấp đôi thì gia tốc của ${N} giảm một nửa.`,why:'a = F/m tỉ lệ thuận với F.'},
+   {t:`Nếu đột ngột ngừng ${A} thì ${N} tiếp tục chuyển động thẳng đều.`,f:`Nếu đột ngột ngừng ${A} thì ${N} dừng lại ngay lập tức.`,why:'Bỏ qua lực cản ⇒ hợp lực bằng 0 ⇒ theo định luật I Newton, vật giữ nguyên vận tốc (chuyển động thẳng đều).'}];
+  return TF(R,{stem:V0.stem(m),items:pick4(R,it)});};}
+for(let k=1;k<=5;k++){DMAP.K5.g['tf'+k]=gK5v(k);DMAP.L3.g['tf'+k]=gL3v(k);}
+const TF_VAR={K5:['Câu gốc: vật rơi từ độ cao h, chạm đất sau thời gian t',...K5V.slice(1).map(v=>v.name)],L3:['Câu gốc: xe đồ chơi bị đẩy bởi lực F',...L3V.slice(1).map(v=>v.name)]};
+const TF_FMS=['tf','tf1','tf2','tf3','tf4','tf5'];
+// ======================= DỮ LIỆU HỌC SINH (lưu trên trình duyệt) =======================
+const KEY='vl10_hk1_canhan_v1';
+let DB;try{DB=JSON.parse(localStorage.getItem(KEY))||{cur:null,users:{}};}catch(e){DB={cur:null,users:{}};}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){toast('Không lưu được dữ liệu trên trình duyệt này.');}}
+function U(){return DB.users[DB.cur];}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+const DAY=864e5;
+function mast(d){const u=U();return u.dang[d]||(u.dang[d]={h:[],n:0,ok:0});}
+function record(d,s){const m=mast(d);m.h.push(Math.round(s*100)/100);if(m.h.length>10)m.h.shift();m.n++;if(s>=1)m.ok++;m.last=Date.now();}
+function level(d){const m=U().dang[d];if(!m||!m.n)return{k:0,t:'Chưa luyện',p:0};const h=m.h.slice(-6);const acc=h.reduce((a,b)=>a+b,0)/h.length;
+  if(acc>=0.8&&m.n>=3&&h[h.length-1]>=1)return{k:4,t:'Vững',p:acc};if(acc>=0.65)return{k:3,t:'Khá',p:acc};if(acc>=0.4)return{k:2,t:'Đang tiến bộ',p:acc};return{k:1,t:'Cần luyện',p:acc};}
+function readiness(){let s=0,w=0;for(const d of DANG){s+=d.w*level(d.id).p;w+=d.w;}return s/w;}
+function weakOrder(list){const rank={1:0,0:1,2:2,3:3,4:4};return list.slice().sort((a,b)=>{const la=level(a),lb=level(b);return rank[la.k]-rank[lb.k]||la.p-lb.p;});}
+function addMistake(d,src,given){const u=U();let m=u.mis.find(x=>!x.fixed&&x.d===d&&x.src.seed===src.seed&&x.src.fm===src.fm&&x.src.step===src.step);
+  if(!m){m={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),d,src,given,at:Date.now(),box:0,due:Date.now(),wrong:1,fixed:false};u.mis.push(m);}else{m.wrong++;m.box=0;m.due=Date.now();m.given=given;}}
+function openMis(){return U().mis.filter(m=>!m.fixed);}
+function dueMis(){const n=Date.now();return openMis().filter(m=>m.due<=n);}
+function fmtsOf(d){return DMAP[d].fmts||Object.keys(DMAP[d].g);}
+
+// ======================= KHUNG ỨNG DỤNG =======================
+let TAB='home';
+const TABS=[['home','Tổng quan'],['plan','Lộ trình hôm nay'],['dang','Luyện theo dạng'],['tf','Luyện Đúng/Sai'],['exam','Đề mới'],['mis','Sổ lỗi sai'],['gv','Gửi kết quả']];
+function $(id){return document.getElementById(id);}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>e.classList.remove('show'),2600);}
+function ask(msg,yes='Đồng ý',no='Hủy'){return new Promise(res=>{$('modal-box').innerHTML=`<h2>Xác nhận</h2><p>${msg}</p><div class="actions"><button class="btn primary" id="ask-y">${yes}</button><button class="btn ghost" id="ask-n">${no}</button></div>`;$('modal').classList.remove('hidden');$('ask-y').onclick=()=>{closeModal();res(true);};$('ask-n').onclick=()=>{closeModal();res(false);};$('ask-y').focus();});}
+function go(t){if(t!==TAB&&EX&&!EX.done&&TAB==='exam'){ask('Em đang làm dở đề. Rời khỏi trang đề? Bài làm dở sẽ không được chấm.','Rời khỏi','Ở lại làm tiếp').then(ok=>{if(ok){stopTimer();EX=null;go(t);}});return;}if(t!=='exam'&&EX&&!EX.done){stopTimer();EX=null;}TAB=t;SES=t==='plan'||t==='dang'||t==='mis'||t==='tf'?SES:null;render();window.scrollTo({top:0});}
+function render(){
+  if(GVMODE){$('tabs').innerHTML='';$('who').innerHTML=`<span class="who-name">Giáo viên</span><span class="who-cls">${esc(CLASS.title)}</span><button class="btn ghost sm" onclick="gvLogout()">Thoát</button>`;$('view').innerHTML=viewTeacher();return;}
+  if(!unlocked()){$('tabs').innerHTML='';$('who').innerHTML='';$('view').innerHTML=viewGate();return;}
+  if(!DB.cur||!U()){$('tabs').innerHTML='';$('who').innerHTML='';$('view').innerHTML=viewLogin();return;}
+  const u=U();$('who').innerHTML=`<span class="who-name">${esc(u.name)}</span><span class="who-cls">${esc(u.cls)}</span><button class="btn ghost sm" onclick="switchUser()">Đổi học sinh</button>`;
+  $('tabs').innerHTML=TABS.map(([k,t])=>`<button class="tab ${k===TAB?'on':''}" onclick="go('${k}')">${t}${k==='mis'&&dueMis().length?` <span class="badge">${dueMis().length}</span>`:''}</button>`).join('');
+  {const t=document.querySelector('.tab.on');if(t)$('tabs').scrollLeft=Math.max(0,t.offsetLeft-24);}const V={home:viewHome,plan:viewPlan,dang:viewDang,tf:viewTF,exam:viewExam,mis:viewMis,gv:viewGV}[TAB];$('view').innerHTML=V();if(TAB==='exam'&&EX&&!EX.done)updateExamBar();}
+
+// ----- Đăng nhập hồ sơ -----
+function viewLogin(){if(CLASS.roster.length)return viewRoster();const list=Object.entries(DB.users);
+  return`<section class="card narrow"><h2>Chào em! Nhập tên để bắt đầu</h2><p class="muted">Kết quả luyện tập được lưu riêng cho từng học sinh ngay trên máy/trình duyệt này. Lần sau mở lại, em chọn đúng tên mình để học tiếp.</p>
+  <div class="grid2">${CLASS.roster.length?rosterSelect():'<label>Họ và tên<input id="in-name" class="inp" placeholder="VD: Nguyễn Văn An" autocomplete="off"></label>'}<label>Lớp<input id="in-cls" class="inp" placeholder="VD: 10A1" autocomplete="off"></label></div>
+  <button class="btn primary" onclick="login()">Bắt đầu học</button>
+  ${list.length?`<h3>Học sinh đã có trên máy này</h3><div class="ulist">${list.map(([id,u])=>`<button class="uitem" onclick="pickUser('${id}')"><b>${esc(u.name)}</b><span>${esc(u.cls)} · ${u.exams.length} đề · ${Math.round(readinessOf(u)*100)}% sẵn sàng</span></button>`).join('')}</div>`:''}<p class="small muted" style="margin-top:22px">Thầy cô quản lí lớp? <button class="btn ghost sm" onclick="gvLogin()">Vào trang giáo viên</button></p></section>`;}
+function readinessOf(u){const c=DB.cur;DB.cur=Object.keys(DB.users).find(k=>DB.users[k]===u);const r=readiness();DB.cur=c;return r;}
+function login(){const n=$('in-name').value.trim().replace(/\s+/g,' '),c=$('in-cls').value.trim().toUpperCase();if(n.length<2||!c){toast('Em hãy nhập đầy đủ họ tên và lớp.');return;}
+  const ex=Object.entries(DB.users).find(([,u])=>u.name.toLowerCase()===n.toLowerCase()&&u.cls===c);
+  if(ex)DB.cur=ex[0];else{const id='u'+Date.now().toString(36);DB.users[id]={name:n,cls:c,created:Date.now(),dang:{},mis:[],exams:[],log:[]};DB.cur=id;}
+  save();TAB='home';render();}
+function pickUser(id){DB.cur=id;save();TAB='home';render();}
+function switchUser(force){if(!force&&EX&&!EX.done){ask('Em đang làm dở đề. Vẫn đổi học sinh?').then(ok=>{if(ok)switchUser(true);});return;}stopTimer();EX=null;SES=null;DB.cur=null;save();render();}
+
+// ----- Tổng quan -----
+function chip(l){return`<span class="lv lv${l.k}">${l.t}${l.k?` · ${Math.round(l.p*100)}%`:''}</span>`;}
+function viewHome(){const u=U(),r=readiness(),lv=DANG.map(d=>level(d.id)),v=lv.filter(l=>l.k===4).length,weak=weakOrder(DANG.map(d=>d.id)).filter(d=>level(d).k<4).slice(0,3);
+  const ex=u.exams.slice(-8);
+  return`<section class="card"><div class="stats">
+    <div class="stat"><div class="sv">${fmt(Math.round(r*100))}%</div><div class="sl">Mức sẵn sàng cho kì thi</div><div class="bar"><i style="width:${Math.round(r*100)}%"></i></div></div>
+    <div class="stat"><div class="sv">${v}/${DANG.length}</div><div class="sl">Dạng bài đã vững</div></div>
+    <div class="stat"><div class="sv">${openMis().length}</div><div class="sl">Lỗi sai chưa khắc phục${dueMis().length?` (${dueMis().length} cần luyện ngay)`:''}</div></div>
+    <div class="stat"><div class="sv">${u.exams.length?fmt(Math.max(...u.exams.map(e=>e.score))):'—'}</div><div class="sl">Điểm cao nhất (${u.exams.length} đề đã làm)</div></div></div>
+    <div class="next"><div><b>Gợi ý tiếp theo:</b> ${dueMis().length?`sửa ${dueMis().length} lỗi sai đến hạn`:weak.length?`luyện dạng “${DMAP[weak[0]].name}”`:'làm một đề mới để kiểm tra lại toàn bộ'}.</div>
+    <button class="btn primary" onclick="go('plan')">Vào lộ trình hôm nay</button></div></section>
+  ${ex.length?`<section class="card"><h2>Điểm các đề gần đây</h2>${scoreChart(ex)}</section>`:''}
+  ${[1,2].map(ch=>`<section class="card ch${ch}"><h2>${ch===1?'Chương 1. Động học (biến đổi đều – rơi tự do – ném ngang)':'Chương 2. Động lực học (lực – các định luật Newton)'}</h2><div class="dlist">${DANG.filter(d=>d.ch===ch).map(d=>{const l=level(d.id),m=u.dang[d.id];
+    return`<div class="drow"><div class="dname"><b>${d.id}</b> ${d.name}<small>${d.lv}${m&&m.n?` · đã làm ${m.n} câu`:''}</small></div>${chip(l)}<button class="btn sm ${l.k<4?'primary':'ghost'}" onclick="startDang('${d.id}')">${l.k===0?'Bắt đầu':l.k<4?'Luyện':'Ôn lại'}</button></div>`;}).join('')}</div></section>`).join('')}`;}
+function scoreChart(ex){const W=560,H=170,x0=34,pw=W-50,bw=Math.min(46,pw/ex.length-12);
+  return`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Biểu đồ điểm">${[0,5,10].map(v=>`<line x1="${x0}" x2="${W-8}" y1="${140-v*12}" y2="${140-v*12}" class="cg"/><text x="${x0-6}" y="${144-v*12}" text-anchor="end" class="ct">${v}</text>`).join('')}
+  ${ex.map((e,i)=>{const x=x0+10+i*(pw/ex.length),h=e.score*12;return`<rect x="${x}" y="${140-h}" width="${bw}" height="${h}" rx="4" class="${e.mode==='cn'?'cb2':e.mode==='nc'?'cb3':'cb'}"/><text x="${x+bw/2}" y="${134-h}" text-anchor="middle" class="ct b">${fmt(e.score,2)}</text><text x="${x+bw/2}" y="158" text-anchor="middle" class="ct">${new Date(e.at).toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit'})}</text>`;}).join('')}</svg>
+  <p class="muted small"><span class="key cb"></span> Đề theo cấu trúc chuẩn <span class="key cb2"></span> Đề cá nhân hóa <span class="key cb3"></span> Đề nâng cao</p>`;}
+
+// ======================= PHIÊN LUYỆN TỪNG CÂU =======================
+let SES=null;// {kind:'plan'|'dang'|'mis', title, items:[{d,fm,seed,mid,why}], i, q, ans, checked, res:[], dang, streak}
+function newItem(d,extra){const fm=extra&&extra.fm||pickFmt(d);return Object.assign({d,fm,seed:newSeed()},extra||{});}
+function pickFmt(d){const f=fmtsOf(d);return f[Math.floor(Math.random()*f.length)];}
+function startDang(d){SES={kind:'dang',dang:d,title:DMAP[d].name,items:[newItem(d)],i:0,res:[],streak:0};TAB='dang';loadQ();render();}
+function startPlan(){const items=PLAN_PREVIEW||buildPlan();PLAN_PREVIEW=null;SES={kind:'plan',title:'Lộ trình hôm nay',items,i:0,res:[]};loadQ();render();}
+function startMis(all){const list=(all?openMis():dueMis()).sort((a,b)=>a.box-b.box||a.at-b.at);if(!list.length){toast('Không có lỗi sai nào cần luyện.');return;}
+  SES={kind:'mis',title:'Luyện lại lỗi sai',items:list.map(m=>misItem(m,'Lỗi sai cần sửa')),i:0,res:[]};loadQ();render();}
+function buildPlan(){const items=[],used=new Set();
+  for(const m of dueMis().slice(0,4)){items.push(misItem(m,'Sửa lỗi sai'));used.add(m.d);}
+  for(const d of weakOrder(DANG.map(x=>x.id))){if(items.length>=8)break;if(used.has(d)||level(d).k===4)continue;const l=level(d);items.push(newItem(d,{why:l.k===0?'Dạng chưa luyện':'Dạng còn yếu'}));used.add(d);}
+  const strong=DANG.map(x=>x.id).filter(d=>!used.has(d)).sort(()=>Math.random()-0.5);
+  while(items.length<10&&strong.length){const d=strong.pop();items.push(newItem(d,{why:level(d).k===4?'Ôn giữ vững':'Luyện thêm'}));}
+  return items;}
+function misItem(m,why){const fm=m.src.fm!=='multi'&&DMAP[m.d].g[m.src.fm]?m.src.fm:undefined;return newItem(m.d,{mid:m.id,why,fm,h:!!m.src.h});}
+function loadQ(){const it=SES.items[SES.i];SES.q=genQ(it.d,it.fm,it.seed,it.h);SES.ans=null;SES.checked=false;ANS.s=null;}
+let PLAN_PREVIEW=null;
+function viewPlan(){if(SES&&SES.kind==='plan')return viewSession();PLAN_PREVIEW=buildPlan();
+  return`<section class="card"><h2>Lộ trình hôm nay (10 câu)</h2><p class="muted">Lộ trình được sắp riêng cho em dựa trên các dạng còn yếu và lỗi sai đến hạn. Mỗi câu là một <b>biến thể mới</b> (số liệu khác) nên em phải hiểu cách làm chứ không thể nhớ đáp án.</p>
+  <ol class="plan">${PLAN_PREVIEW.map(it=>`<li><span class="why">${it.why}</span> ${DMAP[it.d].name} ${chip(level(it.d))}</li>`).join('')}</ol>
+  <button class="btn primary" onclick="startPlan()">Bắt đầu lộ trình</button></section>`;}
+function viewDang(){if(SES&&SES.kind==='dang')return viewSession();
+  return`<section class="card"><h2>Luyện theo dạng</h2><p class="muted">Chọn một dạng để luyện liên tục. Mục tiêu: <b>làm đúng 3 câu liên tiếp</b> (mỗi câu một biến thể mới) để dạng đó được tính là vững. Dạng được sắp từ yếu đến mạnh.</p>
+  <div class="dlist">${weakOrder(DANG.map(d=>d.id)).map(id=>{const d=DMAP[id],l=level(id);return`<div class="drow"><div class="dname"><b>${id}</b> ${d.name}<small>${d.lv} · Chương ${d.ch}</small></div>${chip(l)}<button class="btn sm primary" onclick="startDang('${id}')">Luyện</button></div>`;}).join('')}</div></section>`;}
+function viewSession(){const s=SES,it=s.items[s.i],q=s.q,last=s.kind!=='dang'&&s.i===s.items.length-1;
+  const head=s.kind==='dang'?`<div class="streak">${[0,1,2].map(i=>`<i class="${i<s.streak?'on':''}"></i>`).join('')}<span>Chuỗi đúng liên tiếp: ${s.streak}/3</span></div>`
+    :`<div class="prog"><span>Câu ${s.i+1}/${s.items.length}${s.kind==='tf'?` · Điểm: ${fmt(s.res.reduce((a,r)=>a+TFPT[Math.round(r.s*4)],0),2)}`:''}</span><div class="bar"><i style="width:${(s.i)/s.items.length*100}%"></i></div></div>`;
+  return`<section class="card"><div class="sesh"><div><h2>${esc(s.title)}</h2><div class="muted small">${DMAP[it.d].id} · ${DMAP[it.d].name}${it.why?` · <span class="why">${it.why}</span>`:''}</div></div><button class="btn ghost sm" onclick="endSession()">Kết thúc</button></div>${head}
+  <article class="q">${qHTML(q,'s',s.checked)}</article>${s.checked&&q.type==='tf'&&s.ans?(()=>{const n=gradeQ(q,s.ans).n;return`<div class="tfscore ${n===4?'full':''}">Em đúng <b>${n}/4</b> ý → <b>${fmt(TFPT[n],2)}</b> điểm${n===4?' – trọn điểm!':n===3?' – chỉ sai 1 ý, xem lại lời giải ý sai nhé.':''}</div>`;})():''}
+  <div class="actions">${s.checked?`<button class="btn primary" onclick="nextQ()">${s.kind==='dang'?'Câu tiếp theo (biến thể mới)':last?'Xem tổng kết':'Câu tiếp theo'}</button>`:`<button class="btn primary" onclick="checkQ()">Kiểm tra</button><button class="btn ghost" onclick="skipQ()">Bỏ qua</button>`}</div></section>`;}
+function checkQ(){const s=SES,q=s.q,a=getAns('s',q);if(!answered(q,a)){toast('Em hãy trả lời trước khi kiểm tra.');return;}
+  const g=gradeQ(q,a);s.ans=a;s.checked=true;s.res.push({d:q.d,s:g.s});record(q.d,g.s);const it=s.items[s.i];
+  if(it.mid){const m=U().mis.find(x=>x.id===it.mid);if(m){if(g.s>=1){m.box++;if(m.box>=2){m.fixed=true;m.fixedAt=Date.now();toast('Tuyệt! Lỗi này đã được khắc phục.');}else{m.due=Date.now()+DAY*0.8;toast('Đúng rồi! Làm đúng thêm 1 lần nữa (vào ngày mai) là lỗi này được xóa.');}}else{m.box=0;m.wrong++;m.due=Date.now();}}}
+  else if(g.s<1)addMistake(q.d,{d:q.d,fm:q.fm,seed:q.seed,h:q.h},ansText(q,a));
+  if(s.kind==='dang'){s.streak=g.s>=1?s.streak+1:0;if(s.streak===3)setTimeout(()=>toast('Em đã làm đúng 3 câu liên tiếp, dạng này đã vững!'),50);}
+  if(q.type==='tf'){const u=U(),T=(u.tfs=u.tfs||{}),k=q.d+'|'+q.fm,o=(T[k]=T[k]||{n:0,full:0,pt:0});o.n++;if(g.n===4)o.full++;o.pt+=TFPT[g.n];}
+  U().log.push({t:Date.now(),d:q.d,s:g.s});if(U().log.length>400)U().log.shift();save();render();}
+function skipQ(){const s=SES,q=s.q;s.ans=null;s.checked=true;s.res.push({d:q.d,s:0,skip:true});record(q.d,0);if(!s.items[s.i].mid)addMistake(q.d,{d:q.d,fm:q.fm,seed:q.seed},'(bỏ qua)');save();render();}
+function nextQ(){const s=SES;if(s.kind==='dang'){s.items.push(newItem(s.dang));s.i++;loadQ();render();return;}if(s.i<s.items.length-1){s.i++;loadQ();render();}else showSummary();}
+function endSession(){if(SES&&SES.res.length)showSummary();else{SES=null;render();}}
+function showSummary(){const s=SES,ok=s.res.filter(r=>r.s>=1).length;const ds=[...new Set(s.res.map(r=>r.d))];SES=null;
+  const tfPts=s.kind==='tf'?s.res.reduce((a,r)=>a+TFPT[Math.round(r.s*4)],0):0;
+  $('view').innerHTML=`<section class="card narrow"><h2>Tổng kết phiên luyện</h2>${s.kind==='tf'?`<div class="big">${fmt(tfPts,2)}/${s.res.length} điểm</div><p class="muted">${ok}/${s.res.length} câu đúng trọn cả 4 ý · ${s.res.reduce((a,r)=>a+Math.round(r.s*4),0)}/${s.res.length*4} ý đúng</p>`:`<div class="big">${ok}/${s.res.length} câu đúng</div>`}
+  <div class="dlist">${ds.map(d=>`<div class="drow"><div class="dname"><b>${d}</b> ${DMAP[d].name}</div>${chip(level(d))}</div>`).join('')}</div>
+  <div class="actions">${s.kind==='tf'?`<button class="btn primary" onclick="startTF('${s.scope}')">${s.scope==='both'||s.scope==='sim'?'Luyện bộ 2 câu mới':s.scope.startsWith('chain-')?'Luyện lại 6 câu (số liệu mới)':'Luyện câu mới'}</button><button class="btn ghost" onclick="go('tf')">Về mục Đúng/Sai</button>`:`<button class="btn primary" onclick="go('home')">Về tổng quan</button>`}<button class="btn ghost" onclick="go('mis')">Xem sổ lỗi sai (${openMis().length})</button></div></section>`;}
+
+// ======================= LUYỆN TẬP CÂU HỎI ĐÚNG/SAI =======================
+function tfStat(d,fm){const T=U().tfs||{},o={n:0,full:0,pt:0};for(const k in T){const [kd,kf]=k.split('|');if(kd===d&&(!fm||kf===fm||(!kf&&fm==='tf'))){o.n+=T[k].n;o.full+=T[k].full;o.pt+=T[k].pt;}}return o;}
+const TF_TOPIC={K5:'Rơi tự do',L3:'Định luật II Newton – vật chịu lực đẩy/kéo'};
+function tfIt(d,fm){return newItem(d,{fm,why:TF_VAR[d][TF_FMS.indexOf(fm)]});}
+function tfMis(d,used,fm){const m=dueMis().find(x=>x.d===d&&String(x.src.fm).startsWith('tf')&&(!fm||x.src.fm===fm)&&!used.has(x.id));if(m){used.add(m.id);return misItem(m,'Sửa lỗi sai · '+(TF_VAR[d][TF_FMS.indexOf(m.src.fm)]||''));}return null;}
+function rndSim(){return TF_FMS[1+Math.floor(Math.random()*5)];}
+function startTF(scope){const used=new Set();let items,title;
+  const order=Math.random()<0.5?['K5','L3']:['L3','K5'];
+  if(scope==='both'){items=order.map(d=>tfMis(d,used)||tfIt(d,'tf'));title='Đúng/Sai – Bộ 2 câu';}
+  else if(scope==='sim'){items=order.map(d=>tfMis(d,used)||tfIt(d,rndSim()));title='Đúng/Sai – Bộ 2 câu tương tự';}
+  else if(scope.startsWith('chain-')){const d=scope.slice(6);items=['tf',...TF_FMS.slice(1).sort(()=>Math.random()-0.5)].map(fm=>tfIt(d,fm));title=`Luyện chắc chắn – ${TF_TOPIC[d]} (câu gốc + 5 câu tương tự)`;}
+  else{const [d,fm]=scope.split('-');items=[tfMis(d,used,fm)||tfIt(d,fm)];title='Đúng/Sai – '+TF_VAR[d][TF_FMS.indexOf(fm)];}
+  SES={kind:'tf',scope,title,items,i:0,res:[]};TAB='tf';ANS={};loadQ();render();window.scrollTo({top:0});}
+function tfSmall(o){return o.n?`Đã làm ${o.n} lần · đúng trọn ${o.full} · TB ${fmt(o.pt/o.n,2)} điểm/câu`:'Chưa luyện';}
+function viewTF(){if(SES&&SES.kind==='tf')return viewSession();const tot=TF_IDS.reduce((a,d)=>{const o=tfStat(d);a.n+=o.n;a.f+=o.full;a.p+=o.pt;return a;},{n:0,f:0,p:0}),mis=openMis().filter(m=>String(m.src.fm).startsWith('tf')&&TF_IDS.includes(m.d)).length;
+  return`<section class="card"><h2>Luyện tập câu hỏi đúng sai</h2>
+  <p class="muted">Phần II của mã đề Chẵn và mã đề Lẻ đều gồm <b>2 câu Đúng/Sai</b>: một câu về <b>rơi tự do</b> và một câu về <b>xe đồ chơi bị đẩy bởi lực F (định luật II Newton)</b>. Mỗi câu gốc có thêm <b>5 câu tương tự</b>: cùng hiện tượng vật lí nhưng tình huống khác, để em chắc chắn hiểu bản chất chứ không chỉ nhớ đề. Số liệu và các ý a), b), c), d) được sinh mới mỗi lần.</p>
+  <p class="muted">Chấm theo thang điểm của Bộ GD&amp;ĐT: đúng 1 ý được <b>0,1</b> điểm, 2 ý <b>0,25</b>, 3 ý <b>0,5</b>, cả 4 ý <b>1</b> điểm. Câu nào chưa đúng đủ 4 ý sẽ vào sổ lỗi sai và được đưa lại ở bộ sau.</p>
+  <div class="stats"><div class="stat"><div class="sv">${tot.n}</div><div class="sl">Câu Đúng/Sai đã làm</div></div>
+   <div class="stat"><div class="sv">${tot.f}</div><div class="sl">Câu đúng trọn 4 ý</div></div>
+   <div class="stat"><div class="sv">${tot.n?fmt(tot.p/tot.n,2):'—'}</div><div class="sl">Điểm trung bình mỗi câu (tối đa 1)</div></div>
+   <div class="stat"><div class="sv">${mis}</div><div class="sl">Câu Đúng/Sai trong sổ lỗi sai</div></div></div>
+  <div class="actions"><button class="btn primary" onclick="startTF('both')">Luyện bộ 2 câu</button><button class="btn ghost" onclick="startTF('sim')">Bộ 2 câu tương tự</button></div></section>
+  ${TF_IDS.map((d,k)=>`<section class="card ch${k+1}"><div class="sesh"><h2>Câu ${k+1}. ${TF_TOPIC[d]}</h2><button class="btn sm primary" onclick="startTF('chain-${d}')">Luyện chắc chắn: 6 câu liền</button></div><div class="dlist">${TF_FMS.map((fm,i)=>{const o=tfStat(d,fm);
+    return`<div class="drow"><div class="dname"><b>${i?'Tương tự '+i:'Gốc'}</b> ${i?TF_VAR[d][i]:TF_VAR[d][0].replace('Câu gốc: ','')}<small>${tfSmall(o)}</small></div><button class="btn sm ${o.n&&o.full/o.n>=0.7?'ghost':'primary'}" onclick="startTF('${d}-${fm}')">Luyện</button></div>`;}).join('')}</div></section>`).join('')}`;}
+
+// ======================= HIỂN THỊ & CHẤM CÂU HỎI =======================
+const L4='ABCD';
+function qHTML(q,p,show,num){const n=num?`<span class="qn">${num}</span>`:'';let h=`<div class="stem">${n}${q.stem}</div>${q.fig?`<div class="figw">${q.fig}</div>`:''}`;
+  if(q.type==='mcq'){h+=`<div class="opts">${q.options.map((o,i)=>{let c='opt';if(show){if(i===q.ans)c+=' ok';else if(ANS[p]===i)c+=' bad';}else if(ANS[p]===i)c+=' sel';
+      return`<button class="${c}" ${show?'disabled':''} onclick="selO('${p}',${i})"><b>${L4[i]}.</b> <span>${o}</span></button>`;}).join('')}</div>`;}
+  else if(q.type==='tf'){const a=ANS[p]||[];h+=`<div class="tfl">${q.items.map((it,j)=>{const st=show?(a[j]===it.ans?'ok':'bad'):'';
+      return`<div class="tfr ${st}"><div class="tft"><b>${'abcd'[j]})</b> ${it.text}${show?`<div class="why2">${it.ans?'Đúng':'Sai'}: ${it.why}</div>`:''}</div><div class="tfb">${[true,false].map(v=>`<button class="pill ${a[j]===v?'sel':''} ${show&&it.ans===v?'right':''}" ${show?'disabled':''} onclick="selT('${p}',${j},${v})">${v?'Đúng':'Sai'}</button>`).join('')}</div></div>`;}).join('')}</div>`;}
+  else if(q.type==='num'){const ok=show?gradeQ(q,ANS[p]).s>=1:null;h+=`<div class="numrow"><input class="inp num ${show?(ok?'ok':'bad'):''}" inputmode="decimal" placeholder="Nhập số" value="${esc(ANS[p]??'')}" ${show?'disabled':''} oninput="ANS['${p}']=this.value;onAns()"><span class="unit">${q.unit}</span>${show?`<span class="corr">Đáp số: <b>${fmt(q.ans,4)}</b> ${q.unit}</span>`:''}</div>`;}
+  else if(q.type==='multi'){const a=ANS[p]||[];h+=`<div class="steps">${q.steps.map((st,j)=>{const ok=show?numOK(parseNum(a[j]),st.ans,st.tol):null;
+      return`<div class="step"><span class="sl2">${st.label}</span><input class="inp num ${show?(ok?'ok':'bad'):''}" inputmode="decimal" placeholder="Nhập số" value="${esc(a[j]??'')}" ${show?'disabled':''} oninput="setM('${p}',${j},this.value)"><span class="unit">${st.unit}</span>${show?`<span class="corr">Đáp số: <b>${fmt(st.ans,4)}</b></span>`:''}</div>`;}).join('')}</div>`;}
+  if(show){const ex=q.type==='multi'?q.explain:q.type==='tf'?'':q.explain;if(ex)h+=`<div class="explain"><b>Lời giải:</b> ${ex}</div>`;}
+  return h;}
+let ANS={};
+function selO(p,i){ANS[p]=i;rerenderQ(p);}
+function selT(p,j,v){(ANS[p]=ANS[p]||[])[j]=v;rerenderQ(p);}
+function setM(p,j,v){(ANS[p]=ANS[p]||[])[j]=v;onAns();}
+function onAns(){if(TAB==='exam'&&EX&&!EX.done)updateExamBar();}
+function rerenderQ(p){if(p==='s'){const box=document.querySelector('.q');if(box)box.innerHTML=qHTML(SES.q,'s',false);}else{const i=+p.slice(2);const el=$('exq'+i);if(el){el.innerHTML=qHTML(EX.qs[i].q,p,false,EX.qs[i].label);}updateExamBar();}}
+function getAns(p){return ANS[p];}
+function answered(q,a){if(q.type==='mcq')return a!=null;if(q.type==='num')return a!=null&&String(a).trim()!=='';if(q.type==='tf')return a&&q.items.every((_,j)=>a[j]!=null);if(q.type==='multi')return a&&q.steps.every((_,j)=>a[j]!=null&&String(a[j]).trim()!=='');return false;}
+function gradeQ(q,a){if(q.type==='mcq'){const ok=a===q.ans;return{s:ok?1:0};}
+  if(q.type==='num'){return{s:numOK(parseNum(a),q.ans,q.tol)?1:0};}
+  if(q.type==='tf'){const n=q.items.filter((it,j)=>a&&a[j]===it.ans).length;return{s:n/4,n};}
+  const fl=q.steps.map((st,j)=>numOK(parseNum(a&&a[j]),st.ans,st.tol));return{s:fl.filter(Boolean).length/fl.length,fl};}
+function ansText(q,a){if(a==null)return'(bỏ trống)';if(q.type==='mcq')return L4[a]+'. '+q.options[a].replace(/<[^>]+>/g,'');if(q.type==='tf')return q.items.map((_,j)=>'abcd'[j]+') '+(a[j]==null?'—':a[j]?'Đ':'S')).join('  ');if(q.type==='multi')return a.join(' | ');return String(a)+' '+(q.unit||'');}
+
+// ======================= ĐỀ MỚI THEO CẤU TRÚC ĐỀ GỐC =======================
+let EX=null,TIMER=null;
+function viewExam(){if(EX)return EX.done?examResultHTML():examHTML();const u=U(),strong=DANG.filter(d=>level(d.id).k===4).length;
+  return`<section class="card"><h2>Sinh đề mới từ cấu trúc đề gốc</h2><p class="muted">Mỗi đề gồm <b>Phần I</b> 12 câu nhiều lựa chọn, <b>Phần II</b> 2 câu đúng/sai và <b>Phần III</b> 4 câu trả lời ngắn – đúng cấu trúc 2 mã đề kiểm tra cuối kì I (Chẵn/Lẻ): Động học (biến đổi đều, rơi tự do, ném ngang) và Động lực học (tổng hợp lực, các định luật Newton). Điểm được quy về <b>thang 10</b>. <b>Thời gian làm mỗi đề: 45 phút</b>, đồng hồ đếm ngược, báo trước khi còn 5 phút và tự nộp bài khi hết giờ. Mọi số liệu được sinh mới nên không đề nào giống đề nào.</p>
+  <div class="cards2">
+   <div class="opt-card"><h3>Đề chuẩn</h3><p>Rải đều tất cả các dạng như đề thi thật. Dùng để kiểm tra lại toàn bộ kiến thức.</p><div class="row"><input id="in-code" class="inp sm" placeholder="Mã đề (tùy chọn)" inputmode="numeric"><button class="btn primary" onclick="newExam('std')">Tạo đề chuẩn</button></div><p class="small muted">Nhập cùng một mã đề sẽ ra cùng một đề – thầy cô có thể giao một mã cho cả lớp.</p></div>
+   <div class="opt-card hl"><h3>Đề cá nhân hóa</h3><p>Giữ nguyên cấu trúc đề, nhưng <b>thay các câu thuộc dạng em đã vững bằng dạng em còn yếu</b> và ưu tiên dạng yếu trong từng vị trí câu.</p><button class="btn primary" onclick="newExam('cn')">Tạo đề cho riêng em</button><p class="small muted">Hiện em đã vững ${strong}/${DANG.length} dạng.</p></div>
+   <div class="opt-card hard"><h3>Đề luyện nâng cao</h3><p>Cùng cấu trúc đề, nhưng <b>toàn bộ là câu Vận dụng – Vận dụng cao</b>: hãm phanh, rơi tự do kết hợp truyền âm, ném ngang, định luật II kết hợp động học, hợp lực theo góc… Không có câu lí thuyết thuần.</p><button class="btn hardbtn" onclick="newExam('nc')">Tạo đề nâng cao</button><p class="small muted">Dành cho em muốn đạt 8 – 10 điểm.</p></div></div>
+  ${u.exams.length?`<h3>Các đề đã làm</h3><table class="tbl"><tr><th>Ngày</th><th>Loại đề</th><th>Mã</th><th>Điểm</th><th>Thời gian</th></tr>${u.exams.slice().reverse().slice(0,12).map(e=>`<tr><td>${new Date(e.at).toLocaleString('vi-VN',{dateStyle:'short',timeStyle:'short'})}</td><td>${MODE_T[e.mode]}</td><td>${e.code}</td><td><b>${fmt(e.score,2)}</b></td><td>${mmss(e.t)}</td></tr>`).join('')}</table>`:''}</section>`;}
+const MODE_T={std:'Chuẩn',cn:'Cá nhân hóa',nc:'Nâng cao'};
+function chooseIn(R,cands,mode,used){if(mode!=='cn')return R.pick(cands);const w=weakOrder(cands);const nu=w.filter(d=>!used.has(d));return(nu[0]||w[0]);}
+function newExam(mode){let seed;if(mode==='std'){const c=($('in-code')||{}).value;seed=c&&/^\d{1,9}$/.test(c.trim())?+c.trim():1000+Math.floor(Math.random()*899000);}else seed=newSeed();
+  const R=makeR(seed),qs=[],used=new Set(),BP=mode==='nc'?BLUEPRINT_NC:BLUEPRINT,H=mode==='nc';let swaps=0;const weakM=weakOrder(DANG.filter(d=>d.g.mcq).map(d=>d.id)).filter(d=>level(d).k<4);const weakN=weakOrder(DANG.filter(d=>d.g.num).map(d=>d.id)).filter(d=>level(d).k<4);
+  BP.p1.forEach((c,i)=>{let d=chooseIn(R,c,mode,used);if(mode==='cn'&&level(d).k===4&&swaps<4){const alt=weakM.find(x=>!used.has(x));if(alt){d=alt;swaps++;}}used.add(d);qs.push({part:1,d,fm:'mcq',seed:R.int(1,1e9),h:H});});
+  BP.p2.forEach(c=>{const d=c[0];qs.push({part:2,d,fm:'tf',seed:R.int(1,1e9),h:H});});
+  BP.p3.forEach(c=>{let d=chooseIn(R,c,mode,used);if(mode==='cn'&&level(d).k===4&&swaps<6){const alt=weakN.find(x=>!used.has(x));if(alt){d=alt;swaps++;}}used.add(d);qs.push({part:3,d,fm:'num',seed:R.int(1,1e9),h:H});});
+  BP.p4.forEach(t=>qs.push({part:4,tl:t,fm:'multi',seed:R.int(1,1e9)}));
+  let n1=0,n2=0,n3=0,n4=0;qs.forEach(x=>{x.q=x.part===4?genSrc({fm:'multi',tl:x.tl,seed:x.seed}):genQ(x.d,x.fm,x.seed,x.h);x.label=x.part===1?'Câu '+(++n1)+'.':x.part===2?'Câu '+(++n2)+'.':x.part===3?'Câu '+(++n3)+'.':'Bài '+(++n4)+'.';});
+  ANS={};EX={seed,mode,code:mode==='cn'?'CN-'+String(seed).slice(-4):mode==='nc'?'NC-'+String(seed).slice(-5):String(seed),qs,start:Date.now(),done:false,swaps};startTimer();render();}
+const PART_T={1:'PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn (12 câu – mỗi câu 0,25 điểm)',2:'PHẦN II. Câu trắc nghiệm đúng sai (2 câu – mỗi câu tối đa 1 điểm)',3:'PHẦN III. Câu trắc nghiệm trả lời ngắn (4 câu – mỗi câu 0,5 điểm)'};
+function examHTML(){let h=`<div class="exbar" id="exbar"></div><section class="card"><div class="sesh"><div><h2>${EX.mode==='cn'?'Đề cá nhân hóa':EX.mode==='nc'?'Đề luyện nâng cao (Vận dụng – Vận dụng cao)':'Đề chuẩn'} – Mã đề ${EX.code}</h2><div class="muted small">Thời gian làm bài: 45 phút – hết giờ máy tự nộp bài${EX.mode==='cn'&&EX.swaps?` · Đề đã thay ${EX.swaps} câu sang dạng em còn yếu`:''}</div></div></div>`;
+  let part=0;EX.qs.forEach((x,i)=>{if(x.part!==part){part=x.part;h+=`<h3 class="part">${PART_T[part]}</h3>`;}h+=`<article class="q" id="exq${i}">${qHTML(x.q,'ex'+i,false,x.label)}</article>`;});
+  return h+`<div class="actions"><button class="btn primary" onclick="submitExam()">Nộp bài</button></div></section>`;}
+function updateExamBar(){const b=$('exbar');if(!b||!EX)return;const n=EX.qs.filter((x,i)=>answered(x.q,ANS['ex'+i])).length;
+  const L=timeLeft();b.classList.toggle('low',L<=300);b.innerHTML=`<span class="tmw">⏱ Còn lại <b id="tm">${mmss(L)}</b> / 45:00</span><span>Đã làm ${n}/${EX.qs.length}</span><div class="bar"><i style="width:${n/EX.qs.length*100}%"></i></div><button class="btn primary sm" onclick="submitExam()">Nộp bài</button>`;}
+const LIMIT=45*60;
+function timeLeft(){return EX?Math.max(0,LIMIT-(Date.now()-EX.start)/1000):0;}
+function startTimer(){stopTimer();TIMER=setInterval(()=>{if(!EX||EX.done){stopTimer();return;}const L=timeLeft(),t=$('tm'),b=$('exbar');if(t)t.textContent=mmss(L);if(b)b.classList.toggle('low',L<=300);
+  if(L<=300&&!EX.warn5){EX.warn5=true;toast('Còn 5 phút! Em kiểm tra lại bài và nộp nhé.');}
+  if(L<=0){EX.timeout=true;closeModal();if(TAB!=='exam'){TAB='exam';}submitExam(true);toast('Hết giờ! Bài làm đã được nộp tự động.');}},1000);}
+function stopTimer(){if(TIMER)clearInterval(TIMER);TIMER=null;}
+function mmss(s){s=Math.round(s);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+const TFP=[0,0.1,0.25,0.5,1];
+function submitExam(force){const left=EX.qs.filter((x,i)=>!answered(x.q,ANS['ex'+i])).length;if(left&&!force){ask(`Còn ${left} câu chưa làm xong. Em vẫn muốn nộp bài?`,'Nộp bài','Làm tiếp').then(ok=>{if(ok)submitExam(true);});return;}stopTimer();
+  const p=[0,0,0,0];EX.qs.forEach((x,i)=>{const a=ANS['ex'+i],g=gradeQ(x.q,a);x.g=g;
+    if(x.part===1){p[0]+=g.s*0.25;record(x.d,g.s);if(g.s<1)addMistake(x.d,{d:x.d,fm:'mcq',seed:x.seed,h:x.h},ansText(x.q,a));}
+    if(x.part===2){x.pts=TFP[g.n];p[1]+=x.pts;record(x.d,g.s);if(g.n<4)addMistake(x.d,{d:x.d,fm:'tf',seed:x.seed,h:x.h},ansText(x.q,a));}
+    if(x.part===3){p[2]+=g.s*0.5;record(x.d,g.s);if(g.s<1)addMistake(x.d,{d:x.d,fm:'num',seed:x.seed,h:x.h},ansText(x.q,a));}
+    if(x.part===4){g.fl.forEach((ok,j)=>{const st=x.q.steps[j];p[3]+=ok?0.5:0;record(st.d,ok?1:0);if(!ok)addMistake(st.d,{fm:'multi',tl:x.tl,seed:x.seed,step:j},String((a||[])[j]??'(bỏ trống)'));});}});
+  const score=Math.round(p.reduce((a,b)=>a+b,0)/7*10*100)/100;EX.done=true;EX.p=p.map(v=>Math.round(v*100)/100);EX.score=score;EX.t=Math.min(LIMIT,(Date.now()-EX.start)/1000);
+  U().exams.push({at:Date.now(),mode:EX.mode,code:EX.code,score,p:EX.p,t:EX.t});save();render();window.scrollTo({top:0});}
+function examResultHTML(){const byD={};EX.qs.forEach(x=>{if(x.part===4){x.q.steps.forEach((st,j)=>{(byD[st.d]=byD[st.d]||[0,0]);byD[st.d][1]++;if(x.g.fl[j])byD[st.d][0]++;});}else{(byD[x.d]=byD[x.d]||[0,0]);byD[x.d][1]++;byD[x.d][0]+=x.g.s>=1?1:0;}});
+  const wrongD=Object.entries(byD).filter(([,v])=>v[0]<v[1]).map(([d])=>d);
+  let h=`<section class="card"><h2>Kết quả – Mã đề ${EX.code}</h2>${EX.timeout?'<div class="warnbox" style="margin:0 0 12px"><b>Hết giờ:</b> bài làm đã được nộp tự động sau 45 phút. Những câu chưa làm được tính 0 điểm.</div>':''}<div class="stats"><div class="stat"><div class="sv">${fmt(EX.score,2)}</div><div class="sl">Điểm quy về thang 10</div></div>
+   ${EX.p.slice(0,3).map((v,i)=>`<div class="stat"><div class="sv">${fmt(v,2)}</div><div class="sl">Phần ${['I','II','III','IV'][i]} / ${[3,2,2,3][i]} điểm</div></div>`).join('')}<div class="stat"><div class="sv">${mmss(EX.t)}</div><div class="sl">Thời gian</div></div></div>
+   ${wrongD.length?`<div class="warnbox"><b>Các dạng em còn sai trong đề này:</b><ul>${wrongD.map(d=>`<li>${DMAP[d].name} – đúng ${byD[d][0]}/${byD[d][1]} <button class="btn sm primary" onclick="startDang('${d}')">Luyện ngay</button></li>`).join('')}</ul>Các câu sai đã được ghi vào <b>Sổ lỗi sai</b>.</div>`:'<div class="okbox">Xuất sắc! Em làm đúng toàn bộ đề.</div>'}
+   <div class="actions"><button class="btn primary" onclick="EX=null;newExam('cn')">Làm đề cá nhân hóa tiếp theo</button><button class="btn hardbtn" onclick="EX=null;newExam('nc')">Làm đề nâng cao</button><button class="btn ghost" onclick="EX=null;render()">Về danh sách đề</button>${wrongD.length?`<button class="btn warn" onclick="go('mis');startMis(true)">Luyện lại lỗi sai ngay</button>`:''}</div></section><section class="card"><h2>Xem lại bài làm</h2>`;
+  let part=0;EX.qs.forEach((x,i)=>{if(x.part!==part){part=x.part;h+=`<h3 class="part">${PART_T[part]}</h3>`;}const pts=x.part===1?x.g.s*0.25:x.part===2?x.pts:x.part===3?x.g.s*0.5:x.g.fl.filter(Boolean).length*0.5;
+    h+=`<article class="q ${x.g.s>=1?'qok':'qbad'}"><div class="pts">${fmt(pts,2)} điểm</div>${qHTML(x.q,'ex'+i,true,x.label)}</article>`;});
+  return h+'</section>';}
+
+// ======================= SỔ LỖI SAI =======================
+function viewMis(){if(SES&&SES.kind==='mis')return viewSession();const all=U().mis,open=all.filter(m=>!m.fixed),due=dueMis(),fixed=all.filter(m=>m.fixed);
+  const byD={};open.forEach(m=>(byD[m.d]=byD[m.d]||[]).push(m));
+  return`<section class="card"><h2>Sổ lỗi sai</h2><p class="muted">Mỗi câu em làm sai được lưu lại. Khi luyện lại, em nhận <b>một biến thể mới cùng dạng</b>. Làm đúng 2 lần (lần thứ hai vào hôm sau) thì lỗi được xem là <b>đã khắc phục</b>; làm sai thì lỗi quay lại từ đầu.</p>
+  <div class="stats"><div class="stat"><div class="sv">${due.length}</div><div class="sl">Cần luyện ngay</div></div><div class="stat"><div class="sv">${open.length}</div><div class="sl">Chưa khắc phục</div></div><div class="stat"><div class="sv">${fixed.length}</div><div class="sl">Đã khắc phục</div></div></div>
+  <div class="actions"><button class="btn primary" onclick="startMis(false)" ${due.length?'':'disabled'}>Luyện ${due.length} lỗi đến hạn</button><button class="btn ghost" onclick="startMis(true)" ${open.length?'':'disabled'}>Luyện tất cả lỗi chưa khắc phục</button></div></section>
+  ${Object.keys(byD).length?`<section class="card"><h2>Lỗi theo dạng</h2>${weakOrder(Object.keys(byD)).map(d=>`<div class="misg"><div class="drow"><div class="dname"><b>${d}</b> ${DMAP[d].name}<small>${byD[d].length} lỗi chưa khắc phục</small></div>${chip(level(d))}<button class="btn sm primary" onclick="startDang('${d}')">Luyện dạng</button></div>
+    ${byD[d].map(m=>`<div class="misrow"><span>${new Date(m.at).toLocaleDateString('vi-VN')}</span><span>Sai ${m.wrong} lần · ${m.box?'đã đúng 1 lần, ôn lại '+(m.due>Date.now()?'sau '+Math.ceil((m.due-Date.now())/36e5)+' giờ':'ngay'):'chưa sửa'}</span><button class="btn sm ghost" onclick="reviewMis('${m.id}')">Xem lại câu gốc</button></div>`).join('')}</div>`).join('')}</section>`:''}`;}
+function reviewMis(id){const m=U().mis.find(x=>x.id===id);const q=genSrc(m.src);const p='rv';ANS[p]=null;
+  let body;if(q.type==='multi'){const st=q.steps[m.src.step];body=`<div class="stem">${q.stem}</div>${q.fig?`<div class="figw">${q.fig}</div>`:''}<div class="steps"><div class="step"><span class="sl2">${st.label}</span><span class="corr">Em trả lời: <b>${esc(m.given)}</b> · Đáp số đúng: <b>${fmt(st.ans,4)}</b> ${st.unit}</span></div></div><div class="explain"><b>Lời giải:</b> ${q.explain}</div>`;}
+  else body=qHTML(q,p,true)+`<div class="given">Em đã trả lời: <b>${esc(m.given)}</b></div>`;
+  $('modal-box').innerHTML=`<div class="sesh"><h2>Câu gốc em đã làm sai</h2><button class="btn ghost sm" onclick="closeModal()">Đóng</button></div><article class="q">${body}</article><div class="actions"><button class="btn primary" onclick="closeModal();startMisOne('${id}')">Luyện lại bằng biến thể mới</button></div>`;$('modal').classList.remove('hidden');}
+function startMisOne(id){const m=U().mis.find(x=>x.id===id);SES={kind:'mis',title:'Luyện lại lỗi sai',items:[misItem(m,'Sửa lỗi sai')],i:0,res:[]};TAB='mis';loadQ();render();}
+function closeModal(){$('modal').classList.add('hidden');}
+
+// ======================= GIÁO VIÊN =======================
+function viewGV(){const u=U();const lr=u.lastReport;
+  return`<section class="card"><h2>Gửi báo cáo tiến độ cho thầy cô</h2><p>Mỗi tuần (hoặc sau mỗi đề), em bấm nút dưới, <b>sao chép</b> và <b>dán vào tin nhắn Zalo</b> gửi thầy cô. Thầy cô sẽ theo dõi được mức sẵn sàng, điểm các đề, dạng bài em đã vững và còn yếu qua từng lần gửi.</p>
+  <div class="actions"><button class="btn cta" onclick="sendReport()">Tạo báo cáo gửi thầy cô</button></div><p class="small muted">${lr?'Lần gửi gần nhất: '+new Date(lr).toLocaleString('vi-VN'):'Em chưa tạo báo cáo lần nào.'}</p></section>
+  <section class="card"><h2>Sao lưu dữ liệu của em</h2><p class="muted">Kết quả luyện tập được lưu trong trình duyệt em đang dùng. Trước khi đổi máy hoặc xóa dữ liệu trình duyệt, em xuất bản sao lưu rồi khôi phục ở máy mới.</p>
+  <div class="actions"><button class="btn ghost" onclick="exportJSON()">Xuất bản sao lưu (.json)</button><button class="btn ghost" onclick="exportCSV()">Xuất bảng tiến độ (.csv)</button></div>
+  <details><summary>Khôi phục dữ liệu từ bản sao lưu (khi đổi máy)</summary><input type="file" accept=".json,.txt" onchange="restoreJSON(this.files[0])"><p class="small muted">Hoặc dán nội dung đã sao chép:</p><textarea id="rs-in" class="inp" rows="3"></textarea><button class="btn sm ghost" onclick="restoreText($('rs-in').value)">Khôi phục</button></details></section>
+  <section class="card"><h2>Quản lí dữ liệu trên máy này</h2><button class="btn danger sm" onclick="resetMe()">Xóa toàn bộ dữ liệu của ${esc(u.name)}</button></section>`;}
+let DLCAP=null;if(window.claude&&claude.use){claude.use('downloads').then(d=>{DLCAP=d;}).catch(()=>{});}
+async function dl(name,text,type){if(DLCAP){try{await DLCAP.save({filename:name,data:text});toast('Đã lưu file '+name);return;}catch(e){}}
+  if(!window.claude){try{const b=new Blob([text],{type:type+';charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},800);toast('Đã tải file '+name);return;}catch(e){}}
+  showCopy(name,text);}
+function showCopy(name,text){$('modal-box').innerHTML=`<div class="sesh"><h2>Sao chép kết quả</h2><button class="btn ghost sm" onclick="closeModal()">Đóng</button></div><p class="muted">Trình duyệt không cho tải file trực tiếp. Em bấm <b>Sao chép</b> rồi dán (Ctrl+V) vào tin nhắn Zalo/Classroom gửi thầy cô, hoặc dán vào một file tên <b>${esc(name)}</b>.</p><textarea id="cp-text" class="inp" rows="8" readonly>${esc(text)}</textarea><div class="actions"><button class="btn primary" id="cp-btn">Sao chép</button></div>`;$('modal').classList.remove('hidden');
+  $('cp-btn').onclick=()=>{const t=$('cp-text');navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(()=>toast('Đã sao chép.'),()=>{t.select();toast('Em hãy bôi đen rồi nhấn Ctrl+C.');}):(t.select(),toast('Em hãy bôi đen rồi nhấn Ctrl+C.'));};}
+function slug(s){return s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').replace(/[^A-Za-z0-9]+/g,'_');}
+function exportJSON(){const u=U();dl(`KetQua_${slug(u.cls)}_${slug(u.name)}.json`,JSON.stringify({app:'vl10-hk1-canhan',v:1,exported:Date.now(),user:u}),'application/json');}
+function exportCSV(){const u=U();let s='﻿Mã dạng;Tên dạng;Mức;Tỉ lệ đúng gần đây;Số câu đã làm;Lỗi chưa khắc phục\n';DANG.forEach(d=>{const l=level(d.id),m=u.dang[d.id]||{n:0};s+=`${d.id};${d.name};${l.t};${Math.round(l.p*100)}%;${m.n};${u.mis.filter(x=>!x.fixed&&x.d===d.id).length}\n`;});
+  s+='\nNgày;Loại đề;Mã đề;Điểm;Phần I;Phần II;Phần III;Phần IV\n';u.exams.forEach(e=>{s+=`${new Date(e.at).toLocaleString('vi-VN')};${MODE_T[e.mode]};${e.code};${fmt(e.score,2)};${e.p.map(v=>fmt(v,2)).join(';')}\n`;});dl(`TienDo_${slug(u.cls)}_${slug(u.name)}.csv`,s,'text/csv');}
+function restoreText(t){const us=parseUsers(t);if(!us.length){toast('Nội dung không đúng định dạng.');return;}const o={user:us[0]};ask(`Ghi đè dữ liệu hiện tại bằng dữ liệu của “${esc(o.user.name)}”?`).then(ok=>{if(!ok)return;DB.users[DB.cur]=o.user;save();toast('Đã khôi phục dữ liệu.');render();});}
+function restoreJSON(f){if(!f)return;f.text().then(t=>{const o=JSON.parse(t);if(o.app!=='vl10-hk1-canhan')throw 0;ask(`Ghi đè dữ liệu hiện tại bằng dữ liệu của “${esc(o.user.name)}”?`).then(ok=>{if(!ok)return;DB.users[DB.cur]=o.user;save();toast('Đã khôi phục dữ liệu.');render();});}).catch(()=>toast('File không đúng định dạng.'));}
+function parseUsers(t){const out=[];for(const line of t.split(/\n(?=\s*\{)/)){try{const o=JSON.parse(line.trim());if(o&&o.app==='vl10-hk1-canhan'&&o.user)out.push(o.user);}catch(e){}}return out;}
+function importPaste(){showClass(parseUsers($('paste-in').value));}
+function importClass(files){Promise.all([...files].map(f=>f.text().then(parseUsers))).then(a=>showClass(a.flat()));}
+function showClass(us){{us=us.filter(u=>u&&u.name&&Array.isArray(u.exams)&&Array.isArray(u.mis)&&u.dang);if(!us.length){$('classout').innerHTML='<p class="muted">Không đọc được file nào.</p>';return;}
+  const cur=DB.cur,tmp='__tmp__',agg={};const rows=us.map(u=>{DB.users[tmp]=u;DB.cur=tmp;const r=readiness();const weak=weakOrder(DANG.map(d=>d.id)).filter(d=>level(d).k<4).slice(0,3);DANG.forEach(d=>{const l=level(d.id);(agg[d.id]=agg[d.id]||[]).push(l.k?l.p:0);});
+    const sc=u.exams.map(e=>e.score);return{u,r,weak,avg:sc.length?sc.reduce((a,b)=>a+b,0)/sc.length:null,best:sc.length?Math.max(...sc):null,open:u.mis.filter(m=>!m.fixed).length};});delete DB.users[tmp];DB.cur=cur;
+  rows.sort((a,b)=>a.u.cls.localeCompare(b.u.cls)||a.u.name.localeCompare(b.u.name,'vi'));
+  const cls=DANG.map(d=>({d:d.id,v:agg[d.id].reduce((a,b)=>a+b,0)/agg[d.id].length})).sort((a,b)=>a.v-b.v);
+  $('classout').innerHTML=`<h3>${rows.length} học sinh</h3><div class="tblw"><table class="tbl"><tr><th>Họ tên</th><th>Lớp</th><th>Số đề</th><th>Điểm TB</th><th>Cao nhất</th><th>Sẵn sàng</th><th>Lỗi chưa sửa</th><th>Dạng cần luyện</th></tr>
+   ${rows.map(x=>`<tr><td>${esc(x.u.name)}</td><td>${esc(x.u.cls)}</td><td>${x.u.exams.length}</td><td>${x.avg==null?'—':fmt(x.avg,2)}</td><td>${x.best==null?'—':fmt(x.best,2)}</td><td>${Math.round(x.r*100)}%</td><td>${x.open}</td><td>${x.weak.join(', ')||'—'}</td></tr>`).join('')}</table></div>
+   <h3>Dạng cả lớp còn yếu nhất</h3><ol>${cls.slice(0,6).map(c=>`<li><b>${c.d}</b> ${DMAP[c.d].name}: tỉ lệ đúng trung bình ${Math.round(c.v*100)}%</li>`).join('')}</ol>`;}}
+function resetMe(){const u=U();ask(`Xóa toàn bộ kết quả của ${esc(u.name)}? Không thể hoàn tác.`,'Xóa','Hủy').then(ok=>{if(!ok)return;delete DB.users[DB.cur];DB.cur=null;save();render();});}
+
+// ======================= SỔ TAY CÔNG THỨC =======================
+function openFormulas(){$('modal-box').innerHTML=`<div class="sesh"><h2>Sổ tay công thức</h2><button class="btn ghost sm" onclick="closeModal()">Đóng</button></div><div class="fgrid">
+ <div><h3>Chuyển động thẳng biến đổi đều</h3><p>a = Δv/Δt = (v − v₀)/(t − t₀); đơn vị m/s²</p><p>v = v₀ + at</p><p>d = v₀t + ½at²</p><p>v² − v₀² = 2ad</p><p>Nhanh dần đều: a.v &gt; 0; chậm dần đều: a.v &lt; 0</p><p>Hãm phanh đến dừng: d = v₀²/(2|a|); t = v₀/|a|</p><p>Đổi đơn vị: 1 m/s = 3,6 km/h</p></div>
+ <div><h3>Rơi tự do</h3><p>Chỉ chịu tác dụng của trọng lực; phương thẳng đứng, chiều từ trên xuống; nhanh dần đều với gia tốc g</p><p>v = gt; h = ½gt²; v² = 2gh</p><p>t = √(2h/g); v = √(2gh)</p><p>h tăng n lần ⇒ t tăng √n lần</p><p>Giây cuối: Δh = h(t) − h(t − 1)</p><p>Ném đá nghe tiếng vọng: √(2h/g) + h/v<sub>âm</sub> = t</p></div>
+ <div><h3>Ném ngang</h3><p>Phương ngang: thẳng đều, x = v₀t</p><p>Phương đứng: rơi tự do, y = ½gt²</p><p>Thời gian rơi: t = √(2h/g) (không phụ thuộc v₀)</p><p>Tầm xa: L = v₀√(2h/g)</p><p>Vận tốc chạm đất: v = √(v₀² + (gt)²)</p><p>Quỹ đạo: một nhánh parabol</p></div>
+ <div><h3>Lực và các định luật Newton</h3><p>Hợp lực: F² = F₁² + F₂² + 2F₁F₂cosα</p><p>|F₁ − F₂| ≤ F ≤ F₁ + F₂; F₁ = F₂, α = 120° ⇒ F = F₁</p><p>Định luật I: hợp lực bằng 0 ⇒ đứng yên hoặc thẳng đều (quán tính)</p><p>Định luật II: vectơ a = vectơ F/m (a cùng hướng F); F = ma; 1 N = 1 kg·m/s²</p><p>Định luật III: lực và phản lực cùng độ lớn, ngược chiều, đặt vào hai vật khác nhau</p></div></div></div>`;$('modal').classList.remove('hidden');}
+
+window.addEventListener('beforeunload',e=>{if(EX&&!EX.done){e.preventDefault();e.returnValue='';}});
+
+
+// ======================= LỚP HỌC: MÃ LỚP, DANH SÁCH, BÁO CÁO =======================
+// Thầy cô sửa 4 dòng dưới đây (hoặc nhờ Claude sửa) rồi đăng lại trang.
+const CLASS={
+  title:'Lớp 10',
+  code:'',        // không dùng (mật khẩu vào trang chỉ lưu dạng mã băm CODE_H)
+  pin:'171321',            // mã PIN vào trang quản lí của giáo viên
+  roster:["Lương Thùy Dương","Nhữ Ngọc Gia Hân","Đào Gia Khánh","Đỗ Đình Khôi","Trần Ngọc Gia Linh","Nguyễn Khoa Nam","Bùi Thu Trang","admin"]  // danh sách họ tên học sinh (trang tự xếp theo ABC: tên, rồi họ đệm)
+};
+function h53(s){let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677);}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36);}
+const VIA='aăâbcdđeêghiklmnoôơpqrstuưvxy';
+function viBase(ch){const d=ch.normalize('NFD');const b=d[0],m=d.slice(1);if(b==='d'&&ch==='đ')return'đ';let base=b;if(m.includes('̆'))base='ă';else if(m.includes('̂'))base=b==='a'?'â':b==='e'?'ê':'ô';else if(m.includes('̛'))base=b==='o'?'ơ':'ư';const tone='̣̀̉̃́'.split('').findIndex(x=>m.includes(x))+1;return[base,tone];}
+function viWord(w){let k='',tn='';for(const ch of w.toLowerCase()){if(ch==='đ'){k+=String.fromCharCode(65+VIA.indexOf('đ'));tn+='0';continue;}const r=viBase(ch);const i=VIA.indexOf(r[0]);k+=i<0?ch:String.fromCharCode(65+i);tn+=r[1]||0;}return k+'~'+tn;}
+function viKey(n){const p=String(n).trim().split(/\s+/);const last=p.pop();return viWord(last)+'|'+p.map(viWord).join(' ');}
+const viSort=(a,b)=>viKey(a)<viKey(b)?-1:viKey(a)>viKey(b)?1:0;
+CLASS.roster.sort((a,b)=>(a==='admin')-(b==='admin')||viSort(a,b));
+const normCode=s=>String(s||'').trim().toUpperCase().replace(/\s+/g,'');
+const CODE_H='18lmqk6as7k',PIN_H=h53('p:'+String(CLASS.pin).trim());
+function unlocked(){return DB.unlock===CODE_H;} // mật khẩu vào trang (chỉ lưu mã băm, không lưu mật khẩu)
+function tryUnlock(){const v=normCode($('in-code').value);if(h53('c:'+v)!==CODE_H){toast('Mật khẩu chưa đúng. Em hỏi lại thầy cô nhé.');$('in-code').classList.add('bad');return;}DB.unlock=CODE_H;save();render();}
+function viewGate(){return`<section class="card narrow"><h2>Trang luyện tập Vật lí 10 – HKI</h2>
+  <p class="muted">Em nhập <b>mật khẩu</b> thầy cô đã gửi để vào trang luyện tập. Mỗi máy, mỗi trình duyệt chỉ cần nhập một lần.</p>
+  <label>Mật khẩu<input id="in-code" class="inp" type="password" autocomplete="off" autocapitalize="characters" placeholder="Nhập mật khẩu" onkeydown="if(event.key==='Enter')tryUnlock()"></label>
+  <div class="actions"><button class="btn primary" onclick="tryUnlock()">Vào trang</button></div>
+  <p class="small muted" style="margin-top:22px">Thầy cô quản lí lớp? <button class="btn ghost sm" onclick="gvLogin()">Vào trang giáo viên</button></p></section>`;}
+function rosterSelect(){return`<label>Họ và tên<select id="in-name" class="inp"><option value="">— Chọn tên em —</option>${CLASS.roster.map(n=>`<option>${esc(n)}</option>`).join('')}</select></label>`;}
+
+const RCLS='10';
+function findByName(n){const k=n.toLowerCase();return Object.keys(DB.users).find(id=>DB.users[id].name.toLowerCase()===k);}
+function viewRoster(){const q=(viewRoster.q||'').toLowerCase();
+  const names=CLASS.roster.filter(n=>!q||slug(n).toLowerCase().includes(slug(q).toLowerCase()));
+  return`<section class="card narrow"><h2>Trang luyện tập Vật lí 10 – HKI</h2><p style="margin:-4px 0 10px;font-weight:700;color:var(--pri)">Danh sách học sinh – em bấm vào đúng tên của mình</p><p class="muted">Trang lưu riêng lịch sử làm bài, tiến độ từng dạng, các đề đã làm và lỗi sai của từng em. Lần sau em mở lại trên <b>cùng máy, cùng trình duyệt</b> và bấm đúng tên mình là học tiếp được.</p>
+  ${CLASS.roster.length>12?`<input class="inp" placeholder="Gõ vài chữ trong tên để tìm nhanh" value="${esc(viewRoster.q||'')}" oninput="viewRoster.q=this.value;$('rgrid').innerHTML=rosterGrid()" style="margin-bottom:12px">`:''}
+  <div class="rgrid" id="rgrid">${rosterGrid(names)}</div>
+  <p class="small muted" style="margin-top:18px">Không thấy tên em? Em báo thầy cô để thêm vào danh sách.</p>
+  <p class="small muted">Thầy cô quản lí lớp? <button class="btn ghost sm" onclick="gvLogin()">Vào trang giáo viên</button></p></section>`;}
+function rosterGrid(names){if(!names){const q=(viewRoster.q||'');names=CLASS.roster.filter(n=>!q||slug(n).toLowerCase().includes(slug(q).toLowerCase()));}
+  if(!names.length)return'<p class="muted">Không có tên phù hợp.</p>';
+  return names.map(n=>{const i=CLASS.roster.indexOf(n),id=findByName(n),u=id&&DB.users[id];
+    return`<button class="rname${u?' has':''}" onclick="pickName(${i})"><b>${esc(n)}</b><span>${u?`${u.exams.length} đề · sẵn sàng ${Math.round(readinessOf(u)*100)}%`:'Chưa luyện trên máy này'}</span></button>`;}).join('');}
+function pickName(i){const n=CLASS.roster[i];if(!n)return;const id=findByName(n),need=!unlocked();
+  $('modal-box').innerHTML=`<h2>Em là ${esc(n)} phải không?</h2>${id?'<p class="muted">Máy này đã có lịch sử luyện tập của em, em vào học tiếp.</p>':'<p class="muted">Máy này chưa có lịch sử của em, trang sẽ tạo hồ sơ mới.</p>'}
+   ${need?`<label style="display:block">Mã lớp <span class="small muted">(chỉ nhập lần đầu trên máy này)</span><input id="in-code" class="inp" autocomplete="off" autocapitalize="characters" placeholder="VD: VL10-xxxx" style="max-width:260px"></label>`:''}
+   <div class="actions"><button class="btn primary" id="pk-y">Đúng, vào học</button><button class="btn ghost" id="pk-n">Chọn lại</button></div>`;
+  $('modal').classList.remove('hidden');
+  const ok=()=>{if(need){if(h53('c:'+normCode($('in-code').value))!==CODE_H){$('in-code').classList.add('bad');toast('Mật khẩu chưa đúng. Em hỏi lại thầy cô nhé.');return;}DB.unlock=CODE_H;}
+    closeModal();const id2=findByName(n);
+    if(id2)DB.cur=id2;else{const nid='u'+Date.now().toString(36);DB.users[nid]={name:n,cls:RCLS,created:Date.now(),dang:{},mis:[],exams:[],log:[]};DB.cur=nid;}
+    viewRoster.q='';save();TAB='home';render();window.scrollTo(0,0);};
+  $('pk-y').onclick=ok;$('pk-n').onclick=closeModal;if(need){$('in-code').onkeydown=e=>{if(e.key==='Enter')ok();};$('in-code').focus();}else $('pk-y').focus();}
+
+// ----- Báo cáo ngắn học sinh gửi giáo viên -----
+function withUser(u,fn){const c=DB.cur,t='__r__';DB.users[t]=u;DB.cur=t;try{return fn();}finally{delete DB.users[t];DB.cur=c;}}
+function reportOf(u){return withUser(u,()=>{const lv=DANG.map(d=>level(d.id));let q=0,ok=0,la=u.created||0;
+  for(const d of DANG){const m=u.dang[d.id];if(m){q+=m.n||0;ok+=m.ok||0;if(m.last>la)la=m.last;}}
+  for(const e of u.exams)if(e.at>la)la=e.at;
+  const now=Date.now();
+  return{a:'vl10r',v:1,n:u.name,c:u.cls,id:u.created||0,t:now,la,r:Math.round(readiness()*100),
+    k:lv.map(l=>l.k).join(''),d:lv.map(l=>l.k?Math.round(l.p*100):-1),q,ok,
+    m:[u.mis.filter(x=>!x.fixed).length,u.mis.filter(x=>x.fixed).length,u.mis.filter(x=>!x.fixed&&x.due<=now).length],
+    e:u.exams.slice(-40).map(e=>[Math.round(e.at/6e4),e.mode,Math.round(e.score*100),Math.round(e.t||0),(e.p||[]).map(x=>Math.round(x*100))])};});}
+const b64e=s=>btoa(unescape(encodeURIComponent(s))),b64d=s=>decodeURIComponent(escape(atob(s)));
+function reportText(u){const r=reportOf(u);const last=u.exams.length?fmt(u.exams[u.exams.length-1].score,2):'chưa làm đề';
+  return`Báo cáo luyện tập VL10 – ${u.name} (${u.cls}) – ${new Date(r.t).toLocaleDateString('vi-VN')}\nSẵn sàng ${r.r}% · ${u.exams.length} đề · điểm đề gần nhất: ${last} · lỗi chưa sửa: ${r.m[0]}\nVL10R:${b64e(JSON.stringify(r))}`;}
+function sendReport(){const u=U(),text=reportText(u);u.lastReport=Date.now();save();
+  $('modal-box').innerHTML=`<div class="sesh"><h2>Gửi báo cáo cho thầy cô</h2><button class="btn ghost sm" onclick="closeModal()">Đóng</button></div>
+  <p>Em bấm <b>Sao chép</b>, mở Zalo (hoặc Messenger, Classroom) và <b>dán nguyên văn</b> vào tin nhắn gửi thầy cô. Không sửa đoạn mã phía dưới.</p>
+  <textarea id="cp-text" class="inp" rows="6" readonly>${esc(text)}</textarea>
+  <div class="actions"><button class="btn primary" id="cp-btn">Sao chép</button>${navigator.share?'<button class="btn ghost" id="sh-btn">Chia sẻ…</button>':''}</div>`;
+  $('modal').classList.remove('hidden');
+  $('cp-btn').onclick=()=>{const t=$('cp-text');const fb=()=>{t.focus();t.select();toast('Em hãy nhấn giữ (hoặc Ctrl+C) để sao chép.');};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(()=>toast('Đã sao chép. Em dán vào tin nhắn gửi thầy cô nhé.'),fb);else fb();};
+  if($('sh-btn'))$('sh-btn').onclick=()=>navigator.share({text}).catch(()=>{});}
+
+// ----- Trang giáo viên -----
+const GKEY='vl10_hk1_gv_v1';let GVMODE=false;
+let GV;try{GV=JSON.parse(localStorage.getItem(GKEY))||{st:{}};}catch(e){GV={st:{}};}
+function gsave(){try{localStorage.setItem(GKEY,JSON.stringify(GV));}catch(e){toast('Không lưu được dữ liệu giáo viên trên trình duyệt này.');}}
+function gvLogin(){$('modal-box').innerHTML=`<h2>Trang quản lí của giáo viên</h2><p class="muted">Nhập mã PIN giáo viên.</p><input id="in-pin" class="inp" type="password" inputmode="numeric" autocomplete="off" style="max-width:220px"><div class="actions"><button class="btn primary" id="pin-ok">Vào</button><button class="btn ghost" onclick="closeModal()">Hủy</button></div>`;
+  $('modal').classList.remove('hidden');const go2=()=>{if(h53('p:'+$('in-pin').value.trim())!==PIN_H){toast('Mã PIN chưa đúng.');return;}closeModal();if(EX&&!EX.done){stopTimer();EX=null;}GVMODE=true;window.scrollTo(0,0);render();};
+  $('pin-ok').onclick=go2;$('in-pin').onkeydown=e=>{if(e.key==='Enter')go2();};$('in-pin').focus();}
+function gvLogout(){GVMODE=false;render();}
+const skey=(n,c)=>slug(String(n).toLowerCase())+'|'+slug(String(c).toLowerCase());
+function parseReports(t){const out=[];const re=/VL10R:([A-Za-z0-9+/=]+)/g;let m;while((m=re.exec(t))){try{const o=JSON.parse(b64d(m[1]));if(o.a==='vl10r'&&o.n&&Array.isArray(o.d)&&o.d.length===DANG.length)out.push(o);}catch(e){}}
+  for(const u of parseUsers(t)){if(u&&u.name&&u.dang&&Array.isArray(u.exams)&&Array.isArray(u.mis)){const r=reportOf(u);r.t=Date.now();out.push(r);}}return out;}
+function addReports(list){let nw=0;const who=new Set();for(const r of list){const k=skey(r.n,r.c);const s=GV.st[k]||(GV.st[k]={n:r.n,c:r.c,rs:[]});
+    if(s.rs.some(x=>x.t===r.t))continue;s.rs.push(r);s.rs.sort((a,b)=>a.t-b.t);if(s.rs.length>60)s.rs.splice(0,s.rs.length-60);s.n=r.n;s.c=r.c;nw++;who.add(k);}
+  gsave();toast(nw?`Đã thêm ${nw} báo cáo mới của ${who.size} học sinh.`:'Không có báo cáo mới (có thể đã thêm trước đó).');render();}
+function gvPaste(){const t=$('gv-in').value;const l=parseReports(t);if(!l.length){toast('Không tìm thấy báo cáo nào trong nội dung đã dán.');return;}addReports(l);}
+function gvFiles(fs){Promise.all([...fs].map(f=>f.text())).then(ts=>{const l=ts.flatMap(parseReports);if(!l.length){toast('Không đọc được báo cáo nào.');return;}addReports(l);});}
+const ago=t=>{const d=Math.floor((Date.now()-t)/DAY);return d<=0?'hôm nay':d===1?'hôm qua':d+' ngày trước';};
+const dmy=t=>new Date(t).toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit'});
+function stRow(k,s){const f=s.rs[0],l=s.rs[s.rs.length-1];const ex=l.e,sc=ex.map(e=>e[2]/100);
+  const last3=sc.slice(-3),first3=sc.slice(0,3);const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+  const weak=DANG.map((d,i)=>({d:d.id,p:l.d[i],k:+l.k[i]})).filter(x=>x.k!==4).sort((a,b)=>(a.k===0?0.5:a.p/100)-(b.k===0?0.5:b.p/100)).slice(0,3).map(x=>x.d);
+  return{k,s,f,l,dr:l.r-f.r,n:ex.length,last:sc.length?sc[sc.length-1]:null,a3:avg(last3),f3:avg(first3),weak,vung:[...l.k].filter(x=>x==='4').length,idle:Date.now()-Math.max(l.la||0,l.t)};}
+function trend(v,dg=0){if(v==null||isNaN(v))return'';if(Math.abs(v)<(dg?0.05:0.5))return'<span class="muted small">→</span>';return v>0?`<span style="color:var(--ok);font-weight:700">▲ ${fmt(v,dg)}</span>`:`<span style="color:var(--bad);font-weight:700">▼ ${fmt(-v,dg)}</span>`;}
+function viewTeacher(){const ks=Object.keys(GV.st);const rows=ks.map(k=>stRow(k,GV.st[k])).sort((a,b)=>viSort(a.s.n,b.s.n));
+  const missing=CLASS.roster.filter(n=>!rows.some(r=>r.s.n.toLowerCase()===n.toLowerCase()));
+  const act=rows.filter(r=>r.idle<7*DAY).length;const avgR=rows.length?Math.round(rows.reduce((a,r)=>a+r.l.r,0)/rows.length):0;
+  const cls=DANG.map((d,i)=>{const v=rows.map(r=>r.l.d[i]<0?0:r.l.d[i]);return{d:d.id,v:v.length?v.reduce((a,b)=>a+b,0)/v.length:0};}).sort((a,b)=>a.v-b.v);
+  return`<section class="card"><h2>Nhận báo cáo của học sinh</h2><p class="muted">Học sinh vào mục <b>Gửi kết quả</b>, bấm <b>Tạo báo cáo gửi thầy cô</b> rồi dán vào Zalo. Thầy cô sao chép các tin nhắn đó (có thể dán nhiều tin cùng lúc) vào ô dưới và bấm <b>Thêm báo cáo</b>. Mỗi lần các em gửi, trang lưu thêm một mốc để theo dõi tiến bộ theo thời gian.</p>
+   <textarea id="gv-in" class="inp" rows="5" placeholder="Dán tin nhắn báo cáo của học sinh vào đây (có dòng bắt đầu bằng VL10R:…)"></textarea>
+   <div class="actions"><button class="btn primary" onclick="gvPaste()">Thêm báo cáo</button><label class="btn ghost" style="display:inline-flex;align-items:center">Chọn file .json/.txt<input type="file" accept=".json,.txt" multiple onchange="gvFiles(this.files)" style="display:none"></label></div></section>
+  <section class="card"><h2>Tiến độ cả lớp</h2>${rows.length?`<div class="stats"><div class="stat"><div class="sv">${rows.length}</div><div class="sl">học sinh đã gửi báo cáo${CLASS.roster.length?` / ${CLASS.roster.length}`:''}</div></div><div class="stat"><div class="sv">${act}</div><div class="sl">em hoạt động trong 7 ngày qua</div></div><div class="stat"><div class="sv">${avgR}%</div><div class="sl">mức sẵn sàng trung bình</div></div><div class="stat"><div class="sv">${fmt(rows.filter(r=>r.last!=null).reduce((a,r,_,A)=>a+r.last/A.length,0),1)}</div><div class="sl">điểm đề gần nhất trung bình</div></div></div>
+   <div class="tblw"><table class="tbl"><tr><th>Họ tên</th><th>Lớp</th><th>Báo cáo gần nhất</th><th>Sẵn sàng</th><th>Tiến bộ</th><th>Số đề</th><th>Điểm gần nhất</th><th>TB 3 đề cuối</th><th>Dạng vững</th><th>Lỗi chưa sửa</th><th>Cần luyện</th><th></th></tr>
+   ${rows.map(r=>`<tr><td><b>${esc(r.s.n)}</b></td><td>${esc(r.s.c)}</td><td>${dmy(r.l.t)}<br><span class="small" style="color:${r.idle>7*DAY?'var(--bad)':'var(--mut)'}">${r.idle>7*DAY?'⚠ ':''}hoạt động ${ago(Math.max(r.l.la||0,r.l.t))}</span></td><td><b>${r.l.r}%</b></td><td>${r.s.rs.length>1?trend(r.dr)+'<br><span class="small muted">từ '+dmy(r.f.t)+'</span>':'<span class="small muted">mới 1 mốc</span>'}</td><td>${r.n}</td><td>${r.last==null?'—':fmt(r.last,2)}</td><td>${r.a3==null?'—':fmt(r.a3,2)}${r.n>=4?'<br>'+trend(r.a3-r.f3,1):''}</td><td>${r.vung}/19</td><td>${r.l.m[0]}</td><td>${r.weak.join(', ')||'—'}</td><td><button class="btn sm primary" onclick="gvDetail('${r.k}')">Xem</button></td></tr>`).join('')}</table></div>
+   <p class="small muted">“Tiến bộ” là thay đổi mức sẵn sàng (điểm %) từ báo cáo đầu tiên đến báo cáo mới nhất. Dòng đỏ: em chưa luyện trong hơn 7 ngày.</p>
+   ${missing.length?`<div class="warnbox"><b>Chưa gửi báo cáo (${missing.length}):</b> ${missing.map(esc).join(', ')}</div>`:''}
+   <h3>Dạng cả lớp còn yếu nhất</h3><ol>${cls.slice(0,6).map(c=>`<li><b>${c.d}</b> ${DMAP[c.d].name}: tỉ lệ đúng trung bình ${Math.round(c.v)}%</li>`).join('')}</ol>
+   <div class="actions"><button class="btn ghost" onclick="gvCSV()">Xuất bảng tiến độ (.csv)</button><button class="btn ghost" onclick="gvBackup()">Sao lưu dữ liệu giáo viên</button></div>`
+   :`<p class="muted">Chưa có báo cáo nào. Khi học sinh gửi, thầy cô dán vào ô phía trên.</p>`}
+   <details><summary>Khôi phục dữ liệu giáo viên từ bản sao lưu</summary><textarea id="gv-rs" class="inp" rows="3"></textarea><button class="btn ghost sm" onclick="gvRestore()">Khôi phục</button></details></section>
+  <section class="card"><h2>Thông tin lớp</h2><p>Mã lớp gửi học sinh: <b>${esc(CLASS.code)}</b> · Danh sách: ${CLASS.roster.length?CLASS.roster.length+' học sinh':'chưa có (học sinh tự gõ tên)'}</p><p class="small muted">Muốn đổi mã lớp, mã PIN hoặc nạp danh sách tên, thầy cô gửi yêu cầu để cập nhật trang. Đổi mã lớp thì mọi máy phải nhập lại mã mới, dữ liệu luyện tập của các em vẫn giữ nguyên.</p></section>`;}
+function lineSVG(pts,max,lab){const W=560,H=170,x0=34,y0=140;if(!pts.length)return'';const n=pts.length;const X=i=>n===1?x0+(W-x0-14)/2:x0+i*(W-x0-14)/(n-1),Y=v=>y0-v/max*120;
+  return`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(lab)}">${[0,.5,1].map(f=>`<line class="cg" x1="${x0}" x2="${W-8}" y1="${Y(f*max)}" y2="${Y(f*max)}"/><text class="ct" x="${x0-6}" y="${Y(f*max)+4}" text-anchor="end">${fmt(f*max,0)}</text>`).join('')}
+   <polyline fill="none" stroke="#2b3fe0" stroke-width="2.5" points="${pts.map((p,i)=>X(i)+','+Y(p.v)).join(' ')}"/>${pts.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p.v)}" r="4.5" fill="${p.c||'#2b3fe0'}"/>${n<=14||i===n-1||i===0?`<text class="ct b" x="${X(i)}" y="${Y(p.v)-9}" text-anchor="middle">${fmt(p.v,max>20?0:1)}</text>`:''}${n<=10||i===0||i===n-1?`<text class="ct" x="${X(i)}" y="${y0+16}" text-anchor="middle">${p.x}</text>`:''}`).join('')}</svg>`;}
+function gvDetail(k){const s=GV.st[k];if(!s)return;const f=s.rs[0],l=s.rs[s.rs.length-1];const MC={std:'#2b3fe0',cn:'#ff5a3c',nc:'#7b3fe4'};
+  const rp=s.rs.map(r=>({v:r.r,x:dmy(r.t)}));const ep=l.e.map(e=>({v:e[2]/100,x:dmy(e[0]*6e4),c:MC[e[1]]}));
+  const LV=['Chưa luyện','Cần luyện','Đang tiến bộ','Khá','Vững'];
+  $('modal-box').innerHTML=`<div class="sesh"><div><h2>${esc(s.n)} <span class="who-cls">${esc(s.c)}</span></h2><p class="muted small">${s.rs.length} báo cáo · từ ${dmy(f.t)} đến ${dmy(l.t)} · đã làm ${l.q} câu luyện, ${l.e.length} đề · lỗi chưa sửa ${l.m[0]}, đã sửa ${l.m[1]}</p></div><button class="btn ghost sm" onclick="closeModal()">Đóng</button></div>
+   <h3>Mức sẵn sàng qua các lần báo cáo (%)</h3>${lineSVG(rp,100,'Mức sẵn sàng')}
+   <h3>Điểm các đề đã làm</h3>${ep.length?lineSVG(ep,10,'Điểm các đề')+'<p class="small muted"><span class="key cb"></span>Đề chuẩn<span class="key cb2"></span>Cá nhân hóa<span class="key cb3"></span>Nâng cao</p>':'<p class="muted">Chưa làm đề nào.</p>'}
+   <h3>Từng dạng bài: lần đầu → mới nhất</h3><div class="tblw"><table class="tbl"><tr><th>Dạng</th><th>Báo cáo đầu (${dmy(f.t)})</th><th>Mới nhất (${dmy(l.t)})</th><th>Thay đổi</th></tr>
+   ${DANG.map((d,i)=>{const a=f.d[i],b=l.d[i];return`<tr><td><b>${d.id}</b> ${d.name}</td><td><span class="lv lv${f.k[i]}">${LV[f.k[i]]}${a>=0?' · '+a+'%':''}</span></td><td><span class="lv lv${l.k[i]}">${LV[l.k[i]]}${b>=0?' · '+b+'%':''}</span></td><td>${s.rs.length>1&&b>=0?trend(b-Math.max(a,0)):''}</td></tr>`;}).join('')}</table></div>
+   <h3>Các đề đã làm</h3>${l.e.length?`<div class="tblw"><table class="tbl"><tr><th>Ngày</th><th>Loại đề</th><th>Điểm</th><th>P.I</th><th>P.II</th><th>P.III</th><th>P.IV</th><th>Thời gian</th></tr>${l.e.slice().reverse().map(e=>`<tr><td>${new Date(e[0]*6e4).toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</td><td>${MODE_T[e[1]]||e[1]}</td><td><b>${fmt(e[2]/100,2)}</b></td>${(e[4]||[]).map(x=>`<td>${fmt(x/100,2)}</td>`).join('')}<td>${mmss(e[3])}</td></tr>`).join('')}</table></div>`:'<p class="muted">—</p>'}
+   <div class="actions"><button class="btn danger sm" id="gv-del">Xóa học sinh này khỏi bảng</button></div>`;
+  $('modal').classList.remove('hidden');$('modal-box').scrollIntoView();
+  $('gv-del').onclick=()=>ask(`Xóa toàn bộ báo cáo của ${esc(s.n)} khỏi bảng theo dõi?`,'Xóa','Hủy').then(ok=>{if(!ok)return;delete GV.st[k];gsave();render();});}
+function gvCSV(){let s='﻿Họ tên;Lớp;Báo cáo gần nhất;Số báo cáo;Sẵn sàng đầu;Sẵn sàng mới nhất;Tiến bộ;Số đề;Điểm gần nhất;TB 3 đề cuối;Dạng vững;Lỗi chưa sửa;Cần luyện\n';
+  Object.keys(GV.st).map(k=>stRow(k,GV.st[k])).forEach(r=>{s+=[r.s.n,r.s.c,new Date(r.l.t).toLocaleDateString('vi-VN'),r.s.rs.length,r.f.r+'%',r.l.r+'%',(r.dr>=0?'+':'')+r.dr,r.n,r.last==null?'':fmt(r.last,2),r.a3==null?'':fmt(r.a3,2),r.vung,r.l.m[0],r.weak.join(' ')].join(';')+'\n';});
+  dl(`TienDo_${slug(CLASS.title)}_${new Date().toISOString().slice(0,10)}.csv`,s,'text/csv');}
+function gvBackup(){dl(`SaoLuu_GiaoVien_${new Date().toISOString().slice(0,10)}.txt`,'VL10GV:'+b64e(JSON.stringify(GV)),'text/plain');}
+function gvRestore(){const m=/VL10GV:([A-Za-z0-9+/=]+)/.exec($('gv-rs').value);let o=null;try{o=m&&JSON.parse(b64d(m[1]));}catch(e){}
+  if(!o||!o.st){toast('Nội dung sao lưu không đúng.');return;}ask('Gộp dữ liệu sao lưu vào bảng theo dõi hiện tại?').then(ok=>{if(!ok)return;const l=[];for(const k in o.st)l.push(...o.st[k].rs);addReports(l);});}
+
+render();
+</script></body></html>
